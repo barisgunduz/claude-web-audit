@@ -63,6 +63,16 @@ describe('validateConfig', () => {
     [{ email: { mx: true } }, 'Unknown field "mx"'],
     [{ report_language: 'english!' }, '"report_language"'],
     [{ weights: { speed: -1 } }, 'Weight for "speed"'],
+    [
+      {
+        weights: Object.fromEntries(
+          ['speed', 'seo', 'links', 'ssl', 'a11y', 'headers', 'content', 'ai', 'email'].map(
+            (name) => [name, 0],
+          ),
+        ),
+      },
+      'at least one module a weight above 0',
+    ],
     [{ weights: { colour: 1 } }, 'Unknown field "colour"'],
     [{ modules: [] }, '"modules"'],
     [{ modules: ['seo', 'nope'] }, '"modules"'],

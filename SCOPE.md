@@ -118,7 +118,9 @@ Not measured. These are reported as "not measured", and each one becomes a task 
 | Total | 100 |
 
 - A module that is not measured is excluded and the remaining weights are renormalized. The report says so.
-- Every finding has an id, module, severity (critical, important, improvement) and evidence URLs.
+- Every finding has an id, module, severity (critical, important, improvement) and evidence URLs. The id is the finding code (for example `SEO-003`), which appears once per module.
+- A finding counts once in the score, however many URLs it lists. Module scores start at 100 and lose 25 per critical, 10 per important and 3 per improvement finding. Speed uses the Lighthouse performance score, mobile 60 percent and desktop 40 percent. The formula is in `docs/scoring.md`.
+- `audit.json` carries a `scores` block with the total, the coverage (the share of the weight that was scored) and the per module scores.
 - A failing or unreachable module never fails the whole audit. That module becomes "not measured".
 - Speed uses the median of `--runs` measurements. The report states the engine (PSI or local Lighthouse) and its version.
 

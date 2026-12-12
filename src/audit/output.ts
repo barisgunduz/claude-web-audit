@@ -4,12 +4,14 @@ import type { Settings } from '../config/types.js';
 import { createTranslator } from '../i18n/index.js';
 import { renderFinding } from '../i18n/messages.js';
 import type { CrawlResult } from '../model/crawl.js';
-import type { Finding, ModuleResult, Severity } from '../model/finding.js';
-import { SEVERITIES } from '../model/finding.js';
+import type { Finding, ModuleResult } from '../model/finding.js';
+import { countBySeverity } from '../scoring/module-score.js';
+import { sortFindings } from '../scoring/index.js';
+import type { ModuleScore } from '../scoring/types.js';
 import { describeMethod } from '../engines/measure.js';
 import type { AuditRun } from './run.js';
 
-export const SCHEMA_VERSION = '0-interim';
+export const SCHEMA_VERSION = '1';
 
 /** The crawl without page bodies, headers and cookies. */
 export function summarizeCrawl(crawl: CrawlResult): Record<string, unknown> {
@@ -105,6 +107,7 @@ export function buildAuditJson(
     },
     method: buildMethod(run),
     crawl: summarizeCrawl(run.crawl),
+    scores: run.scores,
     modules: run.modules.map((result) => describeModule(result, message)),
   };
 }
@@ -147,39 +150,35 @@ function engineLine(run: AuditRun): string[] {
   ];
 }
 
-const SEVERITY_RANK: Record<Severity, number> = { critical: 0, important: 1, improvement: 2 };
+/** One word for a module in the summary. A module that is not fully measured never reads as clean. */
+function describeScore(entry: ModuleScore): string {
+  if (entry.score === null) return `${entry.module} not measured`;
+  return `${entry.module} ${entry.score}${entry.partial ? ' (partial)' : ''}`;
+}
 
 /** Terminal summary, at most 10 lines. */
 export function buildSummary(run: AuditRun, file: string): string[] {
   const translate = createTranslator('en');
-  const all = run.modules.flatMap((result) => result.findings);
-  const counts = Object.fromEntries(
-    SEVERITIES.map((severity) => [severity, all.filter((f) => f.severity === severity).length]),
+  const { scores } = run;
+  const all = sortFindings(
+    run.modules.flatMap((result) => result.findings),
+    scores.weights,
   );
-  const top = [...all]
-    .sort(
-      (a, b) =>
-        SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
-        Number(b.data.count ?? 0) - Number(a.data.count ?? 0) ||
-        a.code.localeCompare(b.code),
-    )
-    .slice(0, 5);
-  const notMeasured = run.modules
-    .filter((result) => result.status === 'not_measured')
-    .map((result) => result.module);
-  const partial = run.modules
-    .filter((result) => result.status === 'partial')
-    .map((result) => result.module);
+  const counts = countBySeverity(all);
   const seconds = (run.crawl.durationMs / 1000).toFixed(1);
+  const total =
+    scores.total === null ? 'not scored' : `${scores.total} of 100, coverage ${scores.coverage}%`;
 
   return [
     `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${run.crawl.limits.pagesCapReached ? ' (page limit reached)' : ''}`,
-    `Findings: ${counts.critical ?? 0} critical, ${counts.important ?? 0} important, ${counts.improvement ?? 0} improvement`,
-    `Not measured: ${notMeasured.length > 0 ? notMeasured.join(', ') : 'none'}${partial.length > 0 ? `. Partly measured: ${partial.join(', ')}` : ''}`,
+    `Total score: ${total}. Findings: ${counts.critical} critical, ${counts.important} important, ${counts.improvement} improvement`,
+    `Modules: ${scores.modules.map(describeScore).join(', ')}`,
     ...engineLine(run),
-    ...top.map(
-      (finding) => `  ${finding.code} ${finding.severity}: ${renderFinding(finding, translate)}`,
-    ),
+    ...all
+      .slice(0, 5)
+      .map(
+        (finding) => `  ${finding.code} ${finding.severity}: ${renderFinding(finding, translate)}`,
+      ),
     `Output: ${file}`,
   ];
 }

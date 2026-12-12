@@ -1,6 +1,6 @@
 import { ENGINES, STRATEGIES } from '../cli/params.js';
 import { isModuleName, MODULE_NAMES } from '../modules/names.js';
-import { MAX_A11Y_PAGES, MAX_SPEED_PAGES } from './defaults.js';
+import { DEFAULT_WEIGHTS, MAX_A11Y_PAGES, MAX_SPEED_PAGES } from './defaults.js';
 import type { CwaConfig } from './types.js';
 
 export class ConfigError extends Error {
@@ -138,6 +138,10 @@ export function validateConfig(input: unknown): CwaConfig {
         ) {
           issues.push(`Weight for "${name}" must be a number of 0 or more.`);
         }
+      }
+      const merged = { ...DEFAULT_WEIGHTS, ...weights };
+      if (Object.values(merged).every((weight) => weight === 0)) {
+        issues.push('"weights" must give at least one module a weight above 0.');
       }
     }
   }

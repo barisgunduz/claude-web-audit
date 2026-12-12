@@ -136,11 +136,13 @@ describe('audit command', () => {
     expect(lines[0]).toMatch(/^Audit of example\.test: \d+ pages crawled/);
     expect(lines.at(-1)).toBe(`Output: ${file()}`);
     expect(output.out()).toMatch(/Findings: \d+ critical, \d+ important, \d+ improvement/);
-    expect(output.out()).toContain('Not measured: a11y. Partly measured: speed');
+    expect(output.out()).toMatch(/Total score: \d+ of 100, coverage \d+%/);
+    expect(output.out()).toContain('a11y not measured');
+    expect(output.out()).not.toMatch(/speed \d+(?! \(partial\))/);
 
     const audit = await read(file());
     expect(audit).toMatchObject({
-      schemaVersion: '0-interim',
+      schemaVersion: '1',
       domain: 'example.test',
       tool: { name: 'claude-web-audit' },
     });
@@ -161,6 +163,52 @@ describe('audit command', () => {
     ]);
     const first = modules[0]?.findings[0];
     expect(first?.message).not.toMatch(/\{\w+\}/);
+  });
+
+  it('writes a scores block that matches the modules', async () => {
+    await run(['example.test', '--delay', '0'], capture().io, NO_ENV, deps());
+    const audit = await read(file());
+    const scores = audit.scores as Record<string, unknown> & {
+      modules: Record<string, unknown>[];
+    };
+    expect(Object.keys(scores).sort()).toEqual([
+      'coverage',
+      'excluded',
+      'modules',
+      'partial',
+      'speedEngine',
+      'total',
+      'weights',
+    ]);
+    expect(scores.total).toEqual(expect.any(Number));
+    expect(scores.coverage).toBeGreaterThan(0);
+    expect(scores.coverage).toBeLessThan(100);
+    expect(scores.modules.map((entry) => entry.module)).toEqual(
+      (audit.modules as { module: string }[]).map((entry) => entry.module),
+    );
+    for (const entry of scores.modules) {
+      expect(Object.keys(entry).sort()).toEqual([
+        'effectiveWeight',
+        'findings',
+        'module',
+        'partial',
+        'reason',
+        'score',
+        'status',
+        'weight',
+      ]);
+      expect(Object.keys(entry.findings as object).sort()).toEqual([
+        'critical',
+        'important',
+        'improvement',
+      ]);
+    }
+    const a11y = scores.modules.find((entry) => entry.module === 'a11y');
+    expect(a11y).toMatchObject({ score: null, status: 'not_measured', effectiveWeight: 0 });
+    expect(a11y?.reason).toEqual(expect.any(String));
+    expect(scores.excluded).toContain('a11y');
+    const effective = scores.modules.reduce((sum, entry) => sum + Number(entry.effectiveWeight), 0);
+    expect(effective).toBeCloseTo(100, 0);
   });
 
   it('keeps page bodies, headers and cookies out of audit.json', async () => {
