@@ -15,9 +15,9 @@ Roadmap:
 1. Lock scope and architecture (done)
 2. Repo skeleton and English doc structure (done)
 3. Crawler and checks (done)
-4. PageSpeed integration with local Lighthouse fallback (done, in review)
-5. Scoring and findings model
-6. FIX_PLAN.md generator and Claude instructions
+4. PageSpeed integration with local Lighthouse fallback (done)
+5. Scoring and findings model (done)
+6. FIX_PLAN.md generator and Claude instructions (done, in review)
 7. PDF report template, card and social slides (themeable)
 8. Re-audit and compare mode
 9. Commands, skill and hub layer
@@ -54,7 +54,7 @@ Each audit writes to `audits/<domain>/<date>/`:
 - `summary-card.png` and `summary-card.pdf`, a one-screen summary
 - `social-1.png` to `social-3.png`, only with `--social`
 - `audit.json`, the machine-readable result, with the module scores, the total and the coverage
-- `FIX_PLAN.md`, ordered tasks for Claude
+- `FIX_PLAN.md`, ordered tasks for Claude, one per finding (see [docs/fix-plan.md](docs/fix-plan.md))
 
 The terminal summary looks like this (a module that was not fully measured is marked and never shown as clean):
 

@@ -1,0 +1,1292 @@
+{
+  "A11Y-001": {
+    "title": "Fix the accessibility rule {ruleId}",
+    "userInput": false,
+    "steps": [
+      "Read the rule at {helpUrl}.",
+      "Fix the elements in the evidence.",
+      "Ask before you change colors or visible text."
+    ],
+    "acceptance": ["axe no longer reports {ruleId} on the listed pages."]
+  },
+  "A11Y-002": {
+    "title": "Fix the accessibility rule {ruleId}",
+    "userInput": false,
+    "steps": [
+      "Read the rule at {helpUrl}.",
+      "Fix the elements in the evidence.",
+      "Ask before you change colors or visible text."
+    ],
+    "acceptance": ["axe no longer reports {ruleId} on the listed pages."]
+  },
+  "AI-001": {
+    "title": "Publish llms.txt",
+    "userInput": true,
+    "steps": [
+      "Decide whether you want to give AI tools a short guide to the site.",
+      "If so, publish /llms.txt with a Markdown title and links to the key pages."
+    ],
+    "acceptance": ["/llms.txt returns 200, or it was decided not to publish it."]
+  },
+  "AI-002": {
+    "title": "Serve llms.txt as text",
+    "userInput": false,
+    "steps": ["Serve /llms.txt with the content type text/plain or text/markdown."],
+    "acceptance": ["llms.txt has a text/plain or text/markdown content type."]
+  },
+  "AI-003": {
+    "title": "Fill llms.txt",
+    "userInput": true,
+    "steps": ["Add a title, a short description and links to the key pages."],
+    "acceptance": ["llms.txt is not empty."]
+  },
+  "AI-004": {
+    "title": "Start llms.txt with a title",
+    "userInput": false,
+    "steps": ["Make the first line of llms.txt \"# Site name\"."],
+    "acceptance": ["llms.txt starts with a Markdown title line."]
+  },
+  "AI-005": {
+    "title": "Fix links in llms.txt",
+    "userInput": false,
+    "steps": ["Fix or remove the links in the evidence."],
+    "acceptance": ["Every link in llms.txt resolves."]
+  },
+  "AI-006": {
+    "title": "Review blocked AI bots",
+    "userInput": true,
+    "steps": [
+      "Decide whether these bots should be allowed to fetch the site.",
+      "Allow them in robots.txt if you want to appear in AI answers."
+    ],
+    "acceptance": ["The listed bots are allowed, or the block was confirmed as intended."]
+  },
+  "AI-007": {
+    "title": "Fix Content-Signal values",
+    "userInput": false,
+    "steps": ["Use search, ai-input and ai-train with yes or no."],
+    "acceptance": ["Every Content-Signal value is recognized."]
+  },
+  "AI-008": {
+    "title": "Render main content on the server",
+    "userInput": false,
+    "steps": [
+      "Check the pages in the evidence with scripts turned off.",
+      "Render the main content on the server or at build time."
+    ],
+    "acceptance": ["The listed pages show their main text without JavaScript."]
+  },
+  "AI-009": {
+    "title": "Add Organization structured data",
+    "userInput": true,
+    "steps": [
+      "Add Organization or LocalBusiness JSON-LD to the home page.",
+      "Ask for the business details to use."
+    ],
+    "acceptance": ["The home page has Organization or LocalBusiness JSON-LD."]
+  },
+  "AI-010": {
+    "title": "Complete the organization data",
+    "userInput": true,
+    "steps": [
+      "Add name, url, logo, address and sameAs to the organization JSON-LD.",
+      "Ask for the details you do not have."
+    ],
+    "acceptance": ["The organization data has name, url, logo, address and sameAs."]
+  },
+  "CNT-001": {
+    "title": "Give every page a unique title",
+    "userInput": true,
+    "steps": [
+      "Open the pages in each group in the evidence.",
+      "Rewrite the titles so each page has its own.",
+      "Ask before you change visible text."
+    ],
+    "acceptance": ["No two pages share the same title."]
+  },
+  "CNT-002": {
+    "title": "Give every page a unique meta description",
+    "userInput": true,
+    "steps": [
+      "Open the pages in each group in the evidence.",
+      "Rewrite the descriptions so each page has its own."
+    ],
+    "acceptance": ["No two pages share the same meta description."]
+  },
+  "CNT-003": {
+    "title": "Fix near-identical pages",
+    "userInput": true,
+    "steps": [
+      "For each page pair in the evidence, decide: merge the pages, rewrite one, or point a canonical at the main page."
+    ],
+    "acceptance": [
+      "No listed pair has near-identical body text, or one of them canonicals to the other."
+    ]
+  },
+  "CNT-004": {
+    "title": "Expand thin pages",
+    "userInput": true,
+    "steps": [
+      "For each page in the evidence, expand the content or merge the page into a related one."
+    ],
+    "acceptance": ["Each listed page has at least the minimum number of words, or is merged."]
+  },
+  "CNT-005": {
+    "title": "Simplify deep heading structure",
+    "userInput": false,
+    "steps": ["Change h5 and h6 headings on the listed pages to a flatter structure."],
+    "acceptance": ["No listed page uses h5 or h6."]
+  },
+  "CNT-006": {
+    "title": "Bring deep pages closer to the home page",
+    "userInput": true,
+    "steps": [
+      "Link to each page in the evidence from a higher-level page, such as a category or the menu."
+    ],
+    "acceptance": ["Each listed page is within the click limit from the home page."]
+  },
+  "CNT-007": {
+    "title": "Add inbound links to weakly linked pages",
+    "userInput": true,
+    "steps": ["Link to each page in the evidence from related pages."],
+    "acceptance": ["Each listed page has at least two inbound links."]
+  },
+  "EML-001": {
+    "title": "Publish an SPF record",
+    "userInput": true,
+    "steps": [
+      "List every service that sends mail for the domain.",
+      "Publish one TXT record that starts with v=spf1 and includes them."
+    ],
+    "acceptance": ["One SPF record is found."]
+  },
+  "EML-002": {
+    "title": "Merge SPF records",
+    "userInput": false,
+    "steps": ["Merge the SPF records into one TXT record."],
+    "acceptance": ["Exactly one SPF record is found."]
+  },
+  "EML-003": {
+    "title": "Fix invalid SPF terms",
+    "userInput": false,
+    "steps": ["Fix the terms named in the evidence."],
+    "acceptance": ["The SPF record has no invalid terms."]
+  },
+  "EML-004": {
+    "title": "Reduce SPF DNS lookups",
+    "userInput": false,
+    "steps": ["Remove include terms for services that are no longer used, or flatten the record."],
+    "acceptance": ["The SPF record needs 10 DNS lookups or fewer."]
+  },
+  "EML-005": {
+    "title": "Fix the SPF all term",
+    "userInput": true,
+    "steps": ["End the SPF record with ~all or -all."],
+    "acceptance": ["The SPF record ends with ~all or -all."]
+  },
+  "EML-006": {
+    "title": "Publish a DMARC record",
+    "userInput": true,
+    "steps": [
+      "Publish a TXT record at _dmarc.<domain> that starts with v=DMARC1, has the tag p=none and has a rua address.",
+      "Ask which mailbox should get the reports."
+    ],
+    "acceptance": ["A valid DMARC record is found."]
+  },
+  "EML-007": {
+    "title": "Strengthen the DMARC policy",
+    "userInput": true,
+    "steps": [
+      "Review the DMARC reports.",
+      "Move the policy from none to quarantine, then to reject."
+    ],
+    "acceptance": ["The DMARC policy is quarantine or reject."]
+  },
+  "EML-008": {
+    "title": "Add a DMARC report address",
+    "userInput": true,
+    "steps": ["Add a rua tag with a mailbox that should get aggregate reports."],
+    "acceptance": ["The DMARC record has a rua address."]
+  },
+  "EML-009": {
+    "title": "Apply DMARC to all mail",
+    "userInput": false,
+    "steps": ["Raise the pct tag to 100 or remove it."],
+    "acceptance": ["The DMARC record applies to 100 percent of mail."]
+  },
+  "EML-010": {
+    "title": "Fix the DMARC record",
+    "userInput": false,
+    "steps": ["Fix the record so it starts with v=DMARC1 and has a p tag."],
+    "acceptance": ["The DMARC record is valid."]
+  },
+  "EML-011": {
+    "title": "Add MX records if the domain receives mail",
+    "userInput": true,
+    "steps": [
+      "Decide whether the domain receives mail.",
+      "If it does, add MX records. If it does not, ignore this finding."
+    ],
+    "acceptance": ["MX records exist, or it was decided that the domain does not receive mail."]
+  },
+  "EML-012": {
+    "title": "Publish the DKIM keys",
+    "userInput": true,
+    "steps": [
+      "For each selector in the evidence, publish the DKIM public key from your mail provider."
+    ],
+    "acceptance": ["Each listed selector has a valid key."]
+  },
+  "HDR-001": {
+    "title": "Send the Strict-Transport-Security header",
+    "userInput": false,
+    "steps": [
+      "Add Strict-Transport-Security with max-age=15552000 or more to every https response.",
+      "Check that every subdomain is served over https before you add includeSubDomains."
+    ],
+    "acceptance": ["The header is present with max-age of at least 15552000."]
+  },
+  "HDR-002": {
+    "title": "Raise the HSTS max-age",
+    "userInput": false,
+    "steps": ["Raise max-age in Strict-Transport-Security to at least 15552000 seconds."],
+    "acceptance": ["max-age is 15552000 or more."]
+  },
+  "HDR-003": {
+    "title": "Add a Content-Security-Policy",
+    "userInput": false,
+    "steps": [
+      "List the sources the site loads scripts, styles, images and frames from.",
+      "Add a Content-Security-Policy header. Start with Content-Security-Policy-Report-Only if you are unsure.",
+      "Fix the violations, then switch to the enforcing header."
+    ],
+    "acceptance": ["Responses carry a Content-Security-Policy header and the site still works."]
+  },
+  "HDR-004": {
+    "title": "Send X-Content-Type-Options",
+    "userInput": false,
+    "steps": ["Add the header X-Content-Type-Options: nosniff to every response."],
+    "acceptance": ["The header is present with the value nosniff."]
+  },
+  "HDR-005": {
+    "title": "Prevent framing of the site",
+    "userInput": false,
+    "steps": [
+      "Add frame-ancestors to the Content-Security-Policy, or send X-Frame-Options.",
+      "Allow only the sites that must embed this one."
+    ],
+    "acceptance": ["The site sets frame-ancestors or X-Frame-Options."]
+  },
+  "HDR-006": {
+    "title": "Send a Referrer-Policy",
+    "userInput": false,
+    "steps": ["Add a Referrer-Policy header, for example strict-origin-when-cross-origin."],
+    "acceptance": ["The Referrer-Policy header is present."]
+  },
+  "HDR-007": {
+    "title": "Send a Permissions-Policy",
+    "userInput": false,
+    "steps": [
+      "List the browser features the site does not use (camera, microphone, geolocation).",
+      "Add a Permissions-Policy header that turns them off."
+    ],
+    "acceptance": ["The Permissions-Policy header is present."]
+  },
+  "HDR-008": {
+    "title": "Remove the version from the Server header",
+    "userInput": false,
+    "steps": ["Change the server configuration so the Server header shows no version number."],
+    "acceptance": ["The Server header contains no version."]
+  },
+  "HDR-009": {
+    "title": "Remove the X-Powered-By header",
+    "userInput": false,
+    "steps": ["Turn off the X-Powered-By header in the framework or server configuration."],
+    "acceptance": ["No response carries X-Powered-By."]
+  },
+  "HDR-010": {
+    "title": "Add the Secure flag to cookies",
+    "userInput": false,
+    "steps": ["Find the cookies in the evidence.", "Add the Secure flag."],
+    "acceptance": ["Every listed cookie is set with Secure."]
+  },
+  "HDR-011": {
+    "title": "Add HttpOnly to cookies",
+    "userInput": false,
+    "steps": [
+      "Find the cookies in the evidence that scripts do not read.",
+      "Add the HttpOnly flag."
+    ],
+    "acceptance": ["The listed cookies are set with HttpOnly."]
+  },
+  "HDR-012": {
+    "title": "Add SameSite to cookies",
+    "userInput": false,
+    "steps": ["Find the cookies in the evidence.", "Add SameSite=Lax or SameSite=Strict."],
+    "acceptance": ["Every listed cookie has a SameSite attribute."]
+  },
+  "LINK-001": {
+    "title": "Fix internal links that return a 4xx error",
+    "userInput": false,
+    "steps": [
+      "Open each URL in the evidence and find where it is linked from.",
+      "Restore the page, or redirect the old address to its replacement with a 301.",
+      "If the page is gone for good, remove or change the links that point to it."
+    ],
+    "acceptance": ["Every listed URL returns a 2xx status or a redirect to a working page."]
+  },
+  "LINK-002": {
+    "title": "Fix internal URLs that return a 5xx error",
+    "userInput": false,
+    "steps": [
+      "Open each URL in the evidence and read the server log for the error.",
+      "Fix the cause in the application or the server configuration.",
+      "Request each URL again to confirm the fix."
+    ],
+    "acceptance": ["Every listed URL returns a 2xx status."]
+  },
+  "LINK-003": {
+    "title": "Fix internal URLs that do not respond",
+    "userInput": false,
+    "steps": [
+      "Request each URL in the evidence and note whether it times out or the connection is refused.",
+      "Check server capacity, the proxy or firewall rules and any slow database or API call behind the URL.",
+      "Fix the cause, then request each URL again."
+    ],
+    "acceptance": ["Every listed URL answers within 15 seconds with a 2xx status."]
+  },
+  "LINK-004": {
+    "title": "Update or remove broken external links",
+    "userInput": true,
+    "steps": [
+      "Open each URL in the evidence and confirm that it is really gone.",
+      "Replace it with a working address, or remove the link and its surrounding text if nothing replaces it.",
+      "Ask the owner of the site before you choose a replacement source."
+    ],
+    "acceptance": [
+      "None of the listed external URLs is linked from the site any more, or each one returns a 2xx status."
+    ]
+  },
+  "LINK-005": {
+    "title": "Shorten redirect chains",
+    "userInput": false,
+    "steps": [
+      "For each URL in the evidence, follow the redirects and write down the final address.",
+      "Change the redirect rule so the old address goes straight to the final address in one step."
+    ],
+    "acceptance": [
+      "Each listed URL reaches its final address in at most 3 redirects, and ideally in 1."
+    ]
+  },
+  "LINK-006": {
+    "title": "Fix redirect loops",
+    "userInput": false,
+    "steps": [
+      "For each URL in the evidence, follow the redirects and find the rule that sends the request back.",
+      "Change the rules so the chain ends on a page that returns 200."
+    ],
+    "acceptance": [
+      "Each listed URL ends on a page with a 2xx status and no URL repeats in the chain."
+    ]
+  },
+  "LINK-007": {
+    "title": "Link internal links to the final address",
+    "userInput": false,
+    "steps": [
+      "Find the links on the listed pages that point to a URL that redirects.",
+      "Change each link to the final address."
+    ],
+    "acceptance": [
+      "The internal links in the evidence point to URLs that return 2xx without a redirect."
+    ]
+  },
+  "LINK-008": {
+    "title": "Link to the canonical https address",
+    "userInput": false,
+    "steps": [
+      "Find internal links that use http or another host variant (for example the www or non-www form that is not canonical).",
+      "Change them to the canonical https address."
+    ],
+    "acceptance": ["No internal link uses http or a non-canonical host."]
+  },
+  "LINK-009": {
+    "title": "Link to orphan pages or remove them from the sitemap",
+    "userInput": true,
+    "steps": [
+      "For each page in the evidence, decide whether it should stay in the sitemap.",
+      "If it should, add a link to it from a related page. If not, remove it from the sitemap."
+    ],
+    "acceptance": [
+      "Each listed page has at least one inbound link from another page, or is no longer in the sitemap."
+    ]
+  },
+  "LINK-010": {
+    "title": "Return 404 for pages that do not exist",
+    "userInput": false,
+    "steps": [
+      "Request an address that does not exist, such as /cwa-not-found-test.",
+      "Change the server or framework so unknown addresses return status 404 and not 200."
+    ],
+    "acceptance": ["A request for a page that does not exist returns status 404."]
+  },
+  "LINK-011": {
+    "title": "Return 404 for pages that do not exist, not a server error",
+    "userInput": false,
+    "steps": [
+      "Request an address that does not exist, such as /cwa-not-found-test, and read the server log.",
+      "Fix the not-found handling so it returns status 404 and not a 5xx."
+    ],
+    "acceptance": ["A request for a page that does not exist returns status 404."]
+  },
+  "LINK-012": {
+    "title": "Fix links with an empty href",
+    "userInput": false,
+    "steps": [
+      "Find the links listed in the evidence.",
+      "Set a real destination, or remove the link."
+    ],
+    "acceptance": ["No link on the listed pages has an empty href."]
+  },
+  "LINK-013": {
+    "title": "Replace links that use # as href",
+    "userInput": false,
+    "steps": [
+      "Find the links listed in the evidence.",
+      "Use a real destination. If the element only runs a script, make it a button element."
+    ],
+    "acceptance": ["No link on the listed pages uses # as its href."]
+  },
+  "LINK-014": {
+    "title": "Replace javascript: links",
+    "userInput": false,
+    "steps": [
+      "Find the links listed in the evidence.",
+      "Use a real URL and, if needed, enhance it with script."
+    ],
+    "acceptance": ["No link on the listed pages uses a javascript: href."]
+  },
+  "LINK-015": {
+    "title": "Fix invalid mailto links",
+    "userInput": false,
+    "steps": [
+      "Find the mailto links listed in the evidence.",
+      "Use the form mailto:name@example.com with a valid address."
+    ],
+    "acceptance": ["Every mailto link on the listed pages has a valid email address."]
+  },
+  "LINK-016": {
+    "title": "Fix invalid tel links",
+    "userInput": false,
+    "steps": [
+      "Find the tel links listed in the evidence.",
+      "Use tel: followed by + and the full number without spaces."
+    ],
+    "acceptance": ["Every tel link on the listed pages is tel:+ followed by digits."]
+  },
+  "LINK-017": {
+    "title": "Replace generic link text",
+    "userInput": true,
+    "steps": [
+      "Find the links with text such as \"click here\" or \"read more\".",
+      "Describe the destination in the link text.",
+      "Ask before you change visible text."
+    ],
+    "acceptance": ["None of the listed links uses generic text such as \"click here\"."]
+  },
+  "LINK-018": {
+    "title": "Allow linked pages in robots.txt or remove the links",
+    "userInput": true,
+    "steps": [
+      "Check why robots.txt blocks each page in the evidence.",
+      "Either allow the pages, or remove the links that point to them."
+    ],
+    "acceptance": ["The listed pages are allowed in robots.txt, or are no longer linked."]
+  },
+  "LINK-019": {
+    "title": "Check external links that could not be verified",
+    "userInput": true,
+    "steps": [
+      "Open each URL in the evidence in a browser.",
+      "If it works, leave it. If it is gone, update or remove the link."
+    ],
+    "acceptance": [
+      "Each listed link has been checked by hand and either works or has been updated."
+    ]
+  },
+  "SEO-001": {
+    "title": "Add a title to every page",
+    "userInput": true,
+    "steps": [
+      "Open the template that renders each page in the evidence.",
+      "Add a unique title element that names the page.",
+      "Keep the existing visible text unchanged."
+    ],
+    "acceptance": ["Each listed page has exactly one non-empty title."]
+  },
+  "SEO-002": {
+    "title": "Lengthen short titles",
+    "userInput": true,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Rewrite the title so it describes the page in 30 to 60 characters."
+    ],
+    "acceptance": ["Each listed title is between 30 and 60 characters."]
+  },
+  "SEO-003": {
+    "title": "Shorten long titles",
+    "userInput": true,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Shorten the title to 60 characters or less and keep the main keyword near the start."
+    ],
+    "acceptance": ["Each listed title is 60 characters or less."]
+  },
+  "SEO-004": {
+    "title": "Add a meta description to every page",
+    "userInput": true,
+    "steps": [
+      "Open the template that renders each page in the evidence.",
+      "Add a meta description of 70 to 160 characters that describes the page.",
+      "Keep the existing title and visible text unchanged."
+    ],
+    "acceptance": [
+      "Each listed page has exactly one meta description.",
+      "The description is between 70 and 160 characters."
+    ]
+  },
+  "SEO-005": {
+    "title": "Lengthen short meta descriptions",
+    "userInput": true,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Rewrite the description to 70 to 160 characters."
+    ],
+    "acceptance": ["Each listed description is between 70 and 160 characters."]
+  },
+  "SEO-006": {
+    "title": "Shorten long meta descriptions",
+    "userInput": true,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Shorten the description to 160 characters or less."
+    ],
+    "acceptance": ["Each listed description is 160 characters or less."]
+  },
+  "SEO-007": {
+    "title": "Add a canonical link",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add a self-referencing canonical link with the absolute https address of the page."
+    ],
+    "acceptance": ["Each listed page has one canonical link that points to itself."]
+  },
+  "SEO-008": {
+    "title": "Use absolute canonical URLs",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Change the canonical to an absolute https URL."
+    ],
+    "acceptance": ["Each listed canonical starts with https://."]
+  },
+  "SEO-009": {
+    "title": "Check canonicals that point to another page",
+    "userInput": true,
+    "steps": [
+      "For each page in the evidence, decide whether the other canonical target is intended.",
+      "If it is not, make the canonical self-referencing."
+    ],
+    "acceptance": ["Each listed canonical is either intended or points to the page itself."]
+  },
+  "SEO-010": {
+    "title": "Point canonicals at a working final address",
+    "userInput": false,
+    "steps": [
+      "For each page in the evidence, open the canonical target.",
+      "Change the canonical to the final, indexable address that returns 200."
+    ],
+    "acceptance": ["Each listed canonical returns 200 without a redirect."]
+  },
+  "SEO-011": {
+    "title": "Remove noindex from the home page",
+    "userInput": false,
+    "steps": [
+      "Remove noindex from the meta robots tag of the home page.",
+      "Remove it from the X-Robots-Tag header too, if it is set."
+    ],
+    "acceptance": ["The home page has no noindex in its meta tags or headers."]
+  },
+  "SEO-012": {
+    "title": "Check pages that are set to noindex",
+    "userInput": true,
+    "steps": [
+      "For each page in the evidence, decide whether it should stay out of search results.",
+      "Remove noindex from the pages that should be found."
+    ],
+    "acceptance": ["Each listed page is either intentionally noindex or no longer noindex."]
+  },
+  "SEO-013": {
+    "title": "Add one h1 to every page",
+    "userInput": true,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add one h1 that names the page.",
+      "Ask before you change visible text."
+    ],
+    "acceptance": ["Each listed page has exactly one h1."]
+  },
+  "SEO-014": {
+    "title": "Keep one h1 per page",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Change the extra h1 elements to h2 or lower."
+    ],
+    "acceptance": ["Each listed page has exactly one h1."]
+  },
+  "SEO-015": {
+    "title": "Fix skipped heading levels",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Change headings so levels do not jump, for example from h2 to h4.",
+      "Keep the visual style with CSS, not with the heading level."
+    ],
+    "acceptance": ["No listed page skips a heading level."]
+  },
+  "SEO-016": {
+    "title": "Fix invalid hreflang values",
+    "userInput": false,
+    "steps": [
+      "Find the hreflang values in the evidence.",
+      "Use language codes such as en, en-GB or x-default."
+    ],
+    "acceptance": ["Every hreflang value on the listed pages is a valid language code."]
+  },
+  "SEO-017": {
+    "title": "Add return links for hreflang alternates",
+    "userInput": false,
+    "steps": [
+      "For each alternate in the evidence, open the alternate page.",
+      "Add a hreflang link back to the first page."
+    ],
+    "acceptance": ["Every hreflang alternate links back."]
+  },
+  "SEO-018": {
+    "title": "Add an x-default hreflang",
+    "userInput": true,
+    "steps": [
+      "Choose the page that fits visitors from other regions.",
+      "Add an x-default alternate that points to it."
+    ],
+    "acceptance": ["Each listed page set has an x-default alternate."]
+  },
+  "SEO-019": {
+    "title": "Add Open Graph tags",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add og:title, og:description, og:image and og:url."
+    ],
+    "acceptance": ["Each listed page has the four Open Graph tags."]
+  },
+  "SEO-020": {
+    "title": "Add the Twitter card tag",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add twitter:card, for example summary_large_image."
+    ],
+    "acceptance": ["Each listed page has a twitter:card tag."]
+  },
+  "SEO-021": {
+    "title": "Fix invalid JSON-LD",
+    "userInput": false,
+    "steps": [
+      "Open the JSON-LD block on each page in the evidence.",
+      "Fix the JSON syntax (quotes, commas, brackets)."
+    ],
+    "acceptance": ["The JSON-LD on each listed page parses as valid JSON."]
+  },
+  "SEO-022": {
+    "title": "Add @context and @type to JSON-LD",
+    "userInput": false,
+    "steps": [
+      "Open the JSON-LD items in the evidence.",
+      "Add @context (https://schema.org) and @type."
+    ],
+    "acceptance": ["Every listed JSON-LD item has @context and @type."]
+  },
+  "SEO-023": {
+    "title": "Add required structured data properties",
+    "userInput": true,
+    "steps": [
+      "Open the structured data items in the evidence.",
+      "Add the missing required properties named there."
+    ],
+    "acceptance": ["Every listed item has all required properties."]
+  },
+  "SEO-024": {
+    "title": "Add a favicon",
+    "userInput": true,
+    "steps": ["Add a favicon link to the head, or serve /favicon.ico."],
+    "acceptance": ["A favicon is found on the home page."]
+  },
+  "SEO-025": {
+    "title": "Add the viewport meta tag",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">."
+    ],
+    "acceptance": ["Each listed page has a viewport meta tag."]
+  },
+  "SEO-026": {
+    "title": "Add the lang attribute",
+    "userInput": false,
+    "steps": [
+      "Open the template of each page in the evidence.",
+      "Add lang to the html element with the language of the page."
+    ],
+    "acceptance": ["The html element of each listed page has a lang attribute."]
+  },
+  "SEO-027": {
+    "title": "Add alt text to images",
+    "userInput": true,
+    "steps": [
+      "Find the images in the evidence.",
+      "Add alt text that describes the image, or alt=\"\" for purely decorative images."
+    ],
+    "acceptance": ["No listed image is missing the alt attribute."]
+  },
+  "SEO-028": {
+    "title": "Set width and height on images",
+    "userInput": false,
+    "steps": [
+      "Find the images in the evidence.",
+      "Set width and height attributes that match the shown size."
+    ],
+    "acceptance": ["Every listed image has width and height."]
+  },
+  "SEO-029": {
+    "title": "Use lowercase URLs",
+    "userInput": false,
+    "steps": [
+      "Change the listed URLs to lowercase.",
+      "Redirect the old addresses to the new ones with a 301 and update internal links."
+    ],
+    "acceptance": ["None of the listed URLs contains uppercase letters, and the old ones redirect."]
+  },
+  "SEO-030": {
+    "title": "Use hyphens in URLs",
+    "userInput": false,
+    "steps": [
+      "Change underscores in the listed URLs to hyphens.",
+      "Redirect the old addresses with a 301 and update internal links."
+    ],
+    "acceptance": ["None of the listed URLs contains an underscore, and the old ones redirect."]
+  },
+  "SEO-031": {
+    "title": "Shorten long URLs",
+    "userInput": true,
+    "steps": [
+      "Shorten the listed URLs to 115 characters or less.",
+      "Redirect the old addresses with a 301 and update internal links."
+    ],
+    "acceptance": ["Each listed URL is 115 characters or less, and the old ones redirect."]
+  },
+  "SEO-032": {
+    "title": "Reduce URL parameters",
+    "userInput": false,
+    "steps": [
+      "For each URL in the evidence, remove parameters that do not change the content.",
+      "Or use a clean path instead of query parameters."
+    ],
+    "acceptance": ["Each listed URL has 3 query parameters or fewer."]
+  },
+  "SEO-033": {
+    "title": "Publish a sitemap",
+    "userInput": false,
+    "steps": [
+      "Generate a sitemap.xml that lists the canonical, indexable pages.",
+      "List it in robots.txt with a Sitemap line."
+    ],
+    "acceptance": ["A valid sitemap is found and robots.txt points to it."]
+  },
+  "SEO-034": {
+    "title": "Fix invalid sitemap XML",
+    "userInput": false,
+    "steps": [
+      "Open each sitemap file in the evidence.",
+      "Fix the XML so the root element is urlset or sitemapindex."
+    ],
+    "acceptance": ["Every listed sitemap file is valid sitemap XML."]
+  },
+  "SEO-035": {
+    "title": "Split oversized sitemaps",
+    "userInput": false,
+    "steps": [
+      "Split each sitemap in the evidence into files with at most 50,000 URLs and 50 MB.",
+      "Add a sitemap index that lists them."
+    ],
+    "acceptance": ["No sitemap file exceeds 50,000 URLs or 50 MB."]
+  },
+  "SEO-036": {
+    "title": "Remove failing URLs from the sitemap",
+    "userInput": false,
+    "steps": [
+      "For each URL in the evidence, either fix the page so it returns 200 or remove the URL from the sitemap."
+    ],
+    "acceptance": ["Every sitemap URL returns 200."]
+  },
+  "SEO-037": {
+    "title": "List final addresses in the sitemap",
+    "userInput": false,
+    "steps": ["Replace each redirecting URL in the evidence with its final address."],
+    "acceptance": ["No sitemap URL redirects."]
+  },
+  "SEO-038": {
+    "title": "Remove noindex pages from the sitemap",
+    "userInput": true,
+    "steps": [
+      "For each URL in the evidence, either remove it from the sitemap or remove noindex from the page."
+    ],
+    "acceptance": ["No sitemap URL is set to noindex."]
+  },
+  "SEO-039": {
+    "title": "List only canonical URLs in the sitemap",
+    "userInput": false,
+    "steps": ["Replace each URL in the evidence with its canonical version on the canonical host."],
+    "acceptance": ["Every sitemap URL is the canonical version."]
+  },
+  "SEO-040": {
+    "title": "Fix invalid lastmod values",
+    "userInput": false,
+    "steps": ["Change the lastmod values in the evidence to W3C datetime, for example 2026-11-21."],
+    "acceptance": ["Every lastmod value is valid."]
+  },
+  "SEO-041": {
+    "title": "Add lastmod dates to the sitemap",
+    "userInput": false,
+    "steps": ["Make the sitemap generator write an accurate lastmod for each URL."],
+    "acceptance": ["Most sitemap URLs have a lastmod date."]
+  },
+  "SEO-042": {
+    "title": "Add missing pages to the sitemap",
+    "userInput": false,
+    "steps": ["Add the indexable pages in the evidence to the sitemap."],
+    "acceptance": ["The listed pages are in the sitemap."]
+  },
+  "SEO-043": {
+    "title": "Publish a robots.txt file",
+    "userInput": false,
+    "steps": ["Create /robots.txt with the rules you want and a Sitemap line."],
+    "acceptance": ["/robots.txt returns 200."]
+  },
+  "SEO-044": {
+    "title": "Remove the rule that blocks the whole site",
+    "userInput": false,
+    "steps": [
+      "Open robots.txt and remove the blanket Disallow: / rule for all crawlers.",
+      "Keep only the rules that are meant to block something."
+    ],
+    "acceptance": ["robots.txt no longer blocks the whole site."]
+  },
+  "SEO-045": {
+    "title": "Add a Sitemap line to robots.txt",
+    "userInput": false,
+    "steps": ["Add a Sitemap line with the full address of the sitemap."],
+    "acceptance": ["robots.txt has a Sitemap line."]
+  },
+  "SEO-046": {
+    "title": "Fix robots.txt syntax problems",
+    "userInput": false,
+    "steps": ["Open robots.txt and fix the lines named in the evidence."],
+    "acceptance": ["robots.txt has no syntax problems."]
+  },
+  "SEO-047": {
+    "title": "Add recommended structured data properties",
+    "userInput": true,
+    "steps": [
+      "Open the structured data items in the evidence.",
+      "Add the recommended properties named there."
+    ],
+    "acceptance": ["Every listed item has the recommended properties."]
+  },
+  "SPD-001": {
+    "title": "Raise the Lighthouse performance score",
+    "userInput": false,
+    "steps": [
+      "Work through the other speed tasks in this file first.",
+      "Run the audit again to compare the score."
+    ],
+    "acceptance": ["The Lighthouse performance score is 90 or higher on mobile and desktop."]
+  },
+  "SPD-002": {
+    "title": "Improve {metric}",
+    "userInput": false,
+    "steps": [
+      "Open the LCP element and its request named in the evidence.",
+      "Make that element load earlier: smaller or modern image, preload, no script dependency.",
+      "Run the audit again to compare the rating."
+    ],
+    "acceptance": [
+      "{metric} is rated good (or at least no longer poor) on the listed measurements."
+    ]
+  },
+  "SPD-003": {
+    "title": "Improve {metric}",
+    "userInput": false,
+    "steps": [
+      "Reduce render-blocking CSS and JavaScript.",
+      "Improve the server response time of the main document.",
+      "Run the audit again to compare the rating."
+    ],
+    "acceptance": [
+      "{metric} is rated good (or at least no longer poor) on the listed measurements."
+    ]
+  },
+  "SPD-004": {
+    "title": "Improve {metric}",
+    "userInput": false,
+    "steps": [
+      "Split long JavaScript tasks.",
+      "Remove or defer scripts the page does not need at load.",
+      "Run the audit again to compare the rating."
+    ],
+    "acceptance": [
+      "{metric} is rated good (or at least no longer poor) on the listed measurements."
+    ]
+  },
+  "SPD-005": {
+    "title": "Improve {metric}",
+    "userInput": false,
+    "steps": [
+      "Set width and height on images and embeds.",
+      "Reserve space for content that loads late.",
+      "Run the audit again to compare the rating."
+    ],
+    "acceptance": [
+      "{metric} is rated good (or at least no longer poor) on the listed measurements."
+    ]
+  },
+  "SPD-006": {
+    "title": "Improve {metric}",
+    "userInput": false,
+    "steps": [
+      "Make the visible part of the page render sooner.",
+      "Inline critical CSS and defer the rest.",
+      "Run the audit again to compare the rating."
+    ],
+    "acceptance": [
+      "{metric} is rated good (or at least no longer poor) on the listed measurements."
+    ]
+  },
+  "SPD-020": {
+    "title": "Remove render-blocking resources",
+    "userInput": false,
+    "steps": [
+      "Find the render-blocking CSS and JavaScript in the evidence.",
+      "Defer or inline them."
+    ],
+    "acceptance": ["The listed measurements report no render-blocking resources."]
+  },
+  "SPD-021": {
+    "title": "Remove unused CSS",
+    "userInput": false,
+    "steps": ["Remove the CSS the page does not use, or split it by page."],
+    "acceptance": ["The listed measurements report no unused CSS above the Lighthouse threshold."]
+  },
+  "SPD-022": {
+    "title": "Remove unused JavaScript",
+    "userInput": false,
+    "steps": ["Remove or lazy load the JavaScript the page does not use."],
+    "acceptance": [
+      "The listed measurements report no unused JavaScript above the Lighthouse threshold."
+    ]
+  },
+  "SPD-023": {
+    "title": "Minify CSS",
+    "userInput": false,
+    "steps": ["Turn on CSS minification in the build."],
+    "acceptance": ["The listed measurements report no unminified CSS."]
+  },
+  "SPD-024": {
+    "title": "Minify JavaScript",
+    "userInput": false,
+    "steps": ["Turn on JavaScript minification in the build."],
+    "acceptance": ["The listed measurements report no unminified JavaScript."]
+  },
+  "SPD-025": {
+    "title": "Improve image delivery",
+    "userInput": false,
+    "steps": [
+      "Serve modern formats such as WebP or AVIF.",
+      "Serve each image in the size it is shown at."
+    ],
+    "acceptance": [
+      "The listed measurements report no image savings above the Lighthouse threshold."
+    ]
+  },
+  "SPD-026": {
+    "title": "Load the LCP image earlier",
+    "userInput": false,
+    "steps": [
+      "Put the LCP image in the HTML, not loaded from script.",
+      "Add fetchpriority=\"high\" to it."
+    ],
+    "acceptance": ["The LCP request is discovered early and prioritized."]
+  },
+  "SPD-027": {
+    "title": "Fix layout shifts",
+    "userInput": false,
+    "steps": ["Reserve space for images, embeds and late content."],
+    "acceptance": ["The listed measurements have a layout shift score in the good range."]
+  },
+  "SPD-028": {
+    "title": "Split long main-thread tasks",
+    "userInput": false,
+    "steps": ["Split tasks longer than 50 ms."],
+    "acceptance": [
+      "The listed measurements report no long tasks while Total Blocking Time is good."
+    ]
+  },
+  "SPD-029": {
+    "title": "Reduce the cost of third-party scripts",
+    "userInput": true,
+    "steps": [
+      "Remove, defer or lazy load the third-party scripts in the evidence.",
+      "Ask before you remove a script that a tool or team depends on."
+    ],
+    "acceptance": ["Third-party code no longer shows up as a slowdown on the listed measurements."]
+  },
+  "SPD-030": {
+    "title": "Reduce the DOM size",
+    "userInput": false,
+    "steps": ["Reduce the number of elements and the depth of the DOM."],
+    "acceptance": ["The listed measurements report a normal DOM size."]
+  },
+  "SPD-031": {
+    "title": "Stop serving legacy JavaScript",
+    "userInput": false,
+    "steps": [
+      "Stop transpiling and polyfilling for features that modern browsers have.",
+      "Update the browserslist target."
+    ],
+    "acceptance": ["The listed measurements report no legacy JavaScript."]
+  },
+  "SPD-032": {
+    "title": "Remove duplicated JavaScript modules",
+    "userInput": false,
+    "steps": ["Find the duplicated modules in the evidence.", "Deduplicate them in the bundler."],
+    "acceptance": ["The listed measurements report no duplicated modules."]
+  },
+  "SPD-033": {
+    "title": "Stop web fonts from delaying text",
+    "userInput": false,
+    "steps": ["Use font-display: swap, or preload the font."],
+    "acceptance": ["The listed measurements report no font display delay."]
+  },
+  "SPD-034": {
+    "title": "Serve the site over HTTP/2 or HTTP/3",
+    "userInput": false,
+    "steps": ["Enable HTTP/2 or HTTP/3 on the server or CDN."],
+    "acceptance": ["Requests on the listed measurements use HTTP/2 or HTTP/3."]
+  },
+  "SPD-035": {
+    "title": "Shorten request chains",
+    "userInput": false,
+    "steps": ["Preload the critical files or inline them."],
+    "acceptance": ["The listed measurements report short request chains."]
+  },
+  "SPD-036": {
+    "title": "Reduce JavaScript execution time",
+    "userInput": false,
+    "steps": ["Reduce and split the JavaScript that runs at load."],
+    "acceptance": ["The listed measurements report JavaScript execution time in the good range."]
+  },
+  "SPD-037": {
+    "title": "Reduce main-thread work",
+    "userInput": false,
+    "steps": ["Reduce script, style and layout work during load."],
+    "acceptance": ["The listed measurements report main-thread work in the good range."]
+  },
+  "SPD-038": {
+    "title": "Avoid redirects on the main document",
+    "userInput": false,
+    "steps": [
+      "Link to the final address of the page.",
+      "Fix the redirect chains reported by the links module."
+    ],
+    "acceptance": ["The main document of the listed measurements does not redirect."]
+  },
+  "SPD-039": {
+    "title": "Speed up the server response",
+    "userInput": false,
+    "steps": ["Add caching and speed up the backend for the main document."],
+    "acceptance": ["The server responds in under 600 ms on the listed measurements."]
+  },
+  "SPD-040": {
+    "title": "Reduce the page weight",
+    "userInput": false,
+    "steps": ["Reduce the transfer size of images, scripts and fonts."],
+    "acceptance": ["The page weight on the listed measurements is lower than in this audit."]
+  },
+  "SPD-050": {
+    "title": "Compress HTML",
+    "userInput": false,
+    "steps": ["Enable gzip or Brotli for HTML on the server or CDN."],
+    "acceptance": ["The HTML of the listed pages is served with gzip or Brotli."]
+  },
+  "SPD-051": {
+    "title": "Compress text assets",
+    "userInput": false,
+    "steps": ["Enable gzip or Brotli for CSS, JavaScript, SVG, JSON and TTF or OTF fonts."],
+    "acceptance": ["The listed assets are served with gzip or Brotli."]
+  },
+  "SPD-052": {
+    "title": "Add caching headers to static files",
+    "userInput": false,
+    "steps": ["Send Cache-Control for static files."],
+    "acceptance": ["The listed assets have a Cache-Control header."]
+  },
+  "SPD-053": {
+    "title": "Cache versioned assets for longer",
+    "userInput": false,
+    "steps": [
+      "For files with a hash or version in the name, send Cache-Control with a max-age of one year and immutable."
+    ],
+    "acceptance": ["The listed assets are cacheable for 30 days or more."]
+  },
+  "SPD-054": {
+    "title": "Allow caching of static files",
+    "userInput": false,
+    "steps": [
+      "Change no-store or no-cache so browsers can cache the files.",
+      "At least send an ETag so browsers can revalidate."
+    ],
+    "acceptance": ["The listed assets can be cached or revalidated."]
+  },
+  "SSL-001": {
+    "title": "Serve the site over HTTPS",
+    "userInput": false,
+    "steps": [
+      "Install a certificate for the host.",
+      "Redirect all http traffic to https with a 301."
+    ],
+    "acceptance": [
+      "https://HOST/ answers with a valid certificate and http://HOST/ redirects to it."
+    ]
+  },
+  "SSL-002": {
+    "title": "Fix the failing TLS connection",
+    "userInput": false,
+    "steps": [
+      "Check that port 443 is open on the server and on any firewall or load balancer.",
+      "Check that the certificate is installed for this host."
+    ],
+    "acceptance": ["A TLS connection to the host on port 443 succeeds."]
+  },
+  "SSL-003": {
+    "title": "Renew the expired certificate",
+    "userInput": false,
+    "steps": [
+      "Renew the certificate now.",
+      "Turn on automatic renewal with your certificate provider or client."
+    ],
+    "acceptance": [
+      "The certificate is valid for at least 30 more days and automatic renewal is on."
+    ]
+  },
+  "SSL-004": {
+    "title": "Renew the certificate that is about to expire",
+    "userInput": false,
+    "steps": [
+      "Renew the certificate.",
+      "Turn on automatic renewal with your certificate provider or client."
+    ],
+    "acceptance": ["The certificate is valid for more than 30 days and automatic renewal is on."]
+  },
+  "SSL-005": {
+    "title": "Renew the certificate that expires soon",
+    "userInput": false,
+    "steps": [
+      "Renew the certificate.",
+      "Turn on automatic renewal with your certificate provider or client."
+    ],
+    "acceptance": ["The certificate is valid for more than 30 days and automatic renewal is on."]
+  },
+  "SSL-006": {
+    "title": "Issue a certificate that matches the host",
+    "userInput": false,
+    "steps": [
+      "Issue a new certificate that lists the host in its subject alternative names.",
+      "Install it on the server."
+    ],
+    "acceptance": ["The certificate covers the host name without a name mismatch."]
+  },
+  "SSL-007": {
+    "title": "Fix the certificate chain",
+    "userInput": false,
+    "steps": [
+      "Install the intermediate certificates from your certificate authority next to the site certificate.",
+      "Or use a certificate from a trusted authority."
+    ],
+    "acceptance": ["A TLS client without cached intermediates can verify the chain."]
+  },
+  "SSL-008": {
+    "title": "Turn off old TLS versions",
+    "userInput": false,
+    "steps": ["Disable TLS 1.0 and 1.1 in the server configuration.", "Enable TLS 1.2 and 1.3."],
+    "acceptance": ["The server accepts only TLS 1.2 and 1.3."]
+  },
+  "SSL-009": {
+    "title": "Use a permanent redirect from http to https",
+    "userInput": false,
+    "steps": ["Change the http to https redirect to a 301 or 308."],
+    "acceptance": ["http://HOST/ redirects to https with status 301 or 308."]
+  },
+  "SSL-010": {
+    "title": "Redirect every http address to https",
+    "userInput": false,
+    "steps": [
+      "Find the http addresses in the evidence that do not redirect.",
+      "Add a rule that redirects every http address to its https twin."
+    ],
+    "acceptance": ["Every listed http address redirects to https."]
+  },
+  "SSL-011": {
+    "title": "Use one canonical host",
+    "userInput": true,
+    "steps": [
+      "Choose one host (with or without www).",
+      "Redirect all other variants to it with a 301."
+    ],
+    "acceptance": ["All host variants end on the same canonical https address."]
+  },
+  "SSL-012": {
+    "title": "Use permanent redirects between host variants",
+    "userInput": false,
+    "steps": ["Change the redirect between host variants to a 301 or 308."],
+    "acceptance": ["The redirects between host variants return 301 or 308."]
+  },
+  "SSL-013": {
+    "title": "Load blocked mixed content over https",
+    "userInput": false,
+    "steps": [
+      "Find the http resources in the evidence (scripts, styles, frames).",
+      "Change them to https addresses."
+    ],
+    "acceptance": ["No script, style or frame on the listed pages loads over http."]
+  },
+  "SSL-014": {
+    "title": "Load mixed content over https",
+    "userInput": false,
+    "steps": [
+      "Find the http resources in the evidence (images, media).",
+      "Change them to https addresses."
+    ],
+    "acceptance": ["No resource on the listed pages loads over http."]
+  }
+}

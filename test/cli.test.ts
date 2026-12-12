@@ -127,6 +127,7 @@ describe('audit command', () => {
   const read = async (path: string): Promise<Record<string, unknown>> =>
     JSON.parse(await readFile(path, 'utf8')) as Record<string, unknown>;
   const file = (): string => join(folder, 'audits', 'example.test', '2026-11-21', 'audit.json');
+  const plan = (): string => join(folder, 'audits', 'example.test', '2026-11-21', 'FIX_PLAN.md');
 
   it('crawls, writes audit.json and prints a short summary', async () => {
     const output = capture();
@@ -134,7 +135,7 @@ describe('audit command', () => {
     const lines = output.out().trimEnd().split('\n');
     expect(lines.length).toBeLessThanOrEqual(10);
     expect(lines[0]).toMatch(/^Audit of example\.test: \d+ pages crawled/);
-    expect(lines.at(-1)).toBe(`Output: ${file()}`);
+    expect(lines.at(-1)).toBe(`Output: ${file()}, ${plan()}`);
     expect(output.out()).toMatch(/Findings: \d+ critical, \d+ important, \d+ improvement/);
     expect(output.out()).toMatch(/Total score: \d+ of 100, coverage \d+%/);
     expect(output.out()).toContain('a11y not measured');
@@ -209,6 +210,21 @@ describe('audit command', () => {
     expect(scores.excluded).toContain('a11y');
     const effective = scores.modules.reduce((sum, entry) => sum + Number(entry.effectiveWeight), 0);
     expect(effective).toBeCloseTo(100, 0);
+  });
+
+  it('writes FIX_PLAN.md next to audit.json, and not with --no-fix-plan', async () => {
+    await run(['example.test', '--delay', '0'], capture().io, NO_ENV, deps());
+    const text = await readFile(plan(), 'utf8');
+    expect(text).toMatch(/^# FIX_PLAN for example\.test/);
+    expect(text).toContain('## Rules for Claude');
+    expect(text).toMatch(/### T-001 /);
+    expect(text).toContain('## Not fully measured');
+    expect(text).toContain('- a11y: not measured');
+    await rm(plan());
+    const output = capture();
+    await run(['example.test', '--delay', '0', '--no-fix-plan'], output.io, NO_ENV, deps());
+    await expect(readFile(plan(), 'utf8')).rejects.toThrow();
+    expect(output.out().trimEnd().split('\n').at(-1)).toBe(`Output: ${file()}`);
   });
 
   it('keeps page bodies, headers and cookies out of audit.json', async () => {

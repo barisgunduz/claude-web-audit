@@ -117,6 +117,15 @@ export function safeFolderName(host: string): string {
   return host.toLowerCase().replace(/[^a-z0-9.-]/g, '_');
 }
 
+/** The folder of one audit: out/domain/date. */
+export function auditFolder(run: AuditRun, settings: Settings, cwd: string, date: Date): string {
+  return join(
+    resolve(cwd, settings.out),
+    safeFolderName(run.crawl.host.canonicalHost),
+    date.toISOString().slice(0, 10),
+  );
+}
+
 export async function writeAuditJson(
   run: AuditRun,
   settings: Settings,
@@ -124,11 +133,7 @@ export async function writeAuditJson(
   cwd: string,
   date: Date,
 ): Promise<string> {
-  const folder = join(
-    resolve(cwd, settings.out),
-    safeFolderName(run.crawl.host.canonicalHost),
-    date.toISOString().slice(0, 10),
-  );
+  const folder = auditFolder(run, settings, cwd, date);
   await mkdir(folder, { recursive: true });
   const file = join(folder, 'audit.json');
   await writeFile(
@@ -157,7 +162,7 @@ function describeScore(entry: ModuleScore): string {
 }
 
 /** Terminal summary, at most 10 lines. */
-export function buildSummary(run: AuditRun, file: string): string[] {
+export function buildSummary(run: AuditRun, files: readonly string[]): string[] {
   const translate = createTranslator('en');
   const { scores } = run;
   const all = sortFindings(
@@ -179,6 +184,6 @@ export function buildSummary(run: AuditRun, file: string): string[] {
       .map(
         (finding) => `  ${finding.code} ${finding.severity}: ${renderFinding(finding, translate)}`,
       ),
-    `Output: ${file}`,
+    `Output: ${files.join(', ')}`,
   ];
 }

@@ -14,7 +14,7 @@ src/
   checks/       helpers that several modules share (finding factory, JSON-LD reading)
   modules/      one folder per module, a registry and the runner
   scoring/      scores (placeholder, step 5)
-  fixplan/      FIX_PLAN.md generator (placeholder, step 6)
+  fixplan/      FIX_PLAN.md generator (tasks.json holds the text for each finding code)
   report/       PDF, card and social output (placeholder, step 7)
   i18n/         language files, the loader and the finding message renderer
 templates/      report, card and social templates (later)
