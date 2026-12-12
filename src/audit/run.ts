@@ -19,11 +19,14 @@ import { createSystemResolver } from '../modules/email/dns.js';
 import { MODULES } from '../modules/registry.js';
 import { runModule } from '../modules/runner.js';
 import { buildUserAgent, MAX_BODY_BYTES, REQUEST_TIMEOUT_MS } from '../crawler/crawl.js';
+import { scoreAudit, sortFindings, type AuditScores } from '../scoring/index.js';
 import type { AuditDeps } from './deps.js';
 
 export interface AuditRun {
   crawl: CrawlResult;
+  /** Modules with their findings sorted by severity, module weight and code. */
   modules: ModuleResult[];
+  scores: AuditScores;
   /** Lighthouse measurements, when the speed module ran. */
   lab?: LabOutcome;
 }
@@ -171,7 +174,12 @@ export async function runAudit({
       log?.(`Running module ${name}`);
       modules.push(await runModule(MODULES[name], context));
     }
-    return { crawl: result, modules, ...(lab && { lab }) };
+    const scores = scoreAudit(modules, lab, settings.weights);
+    const sorted = modules.map((module) => ({
+      ...module,
+      findings: sortFindings(module.findings, scores.weights),
+    }));
+    return { crawl: result, modules: sorted, scores, ...(lab && { lab }) };
   } finally {
     await transport?.close();
   }
