@@ -124,6 +124,10 @@ describe('buildFixTasks', () => {
       result('a11y', [
         finding('a11y', 'A11Y-001', 'important', ['https://example.test/'], {
           ruleId: 'color-contrast',
+          impact: 'serious',
+          help: 'Elements must meet minimum color contrast ratio thresholds',
+          elements: 4,
+          pages: 1,
           helpUrl: 'https://dequeuniversity.com/rules/axe/4.10/color-contrast',
         }),
       ]),
