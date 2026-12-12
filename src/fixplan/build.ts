@@ -3,6 +3,7 @@ import { renderFinding } from '../i18n/messages.js';
 import type { Finding, ModuleResult, Severity } from '../model/finding.js';
 import type { AuditScores, WeightTable } from '../scoring/index.js';
 import specs from './tasks.json' with { type: 'json' };
+import { cleanValue, placeholderValue } from './sanitize.js';
 import type { FixTask, Priority, TaskSpec } from './types.js';
 
 const SPECS: Readonly<Record<string, TaskSpec>> = specs;
@@ -21,12 +22,29 @@ export function priorityFor(severity: Severity, moduleWeight: number): Priority 
   return moduleWeight < LOW_WEIGHT_LIMIT ? 'P3' : 'P2';
 }
 
-/** Fills {name} from the finding data. A name without data stays as it is, and a test catches that. */
+/**
+ * Fills {name} from the finding data. The data can come from the audited site, so every value is
+ * cleaned and checked against a pattern first. A name without data stays as it is, and a test catches that.
+ */
 function fill(template: string, finding: Finding): string {
   return template.replace(/\{(\w+)\}/g, (placeholder, name: string) => {
     const value = finding.data[name];
-    return value === undefined ? placeholder : String(value);
+    return value === undefined ? placeholder : placeholderValue(name, value);
   });
+}
+
+/** A copy of the finding whose data and evidence are safe to write into the file. */
+function sanitizeFinding(finding: Finding): Finding {
+  return {
+    ...finding,
+    evidence: finding.evidence.map((item) => cleanValue(item)),
+    data: Object.fromEntries(
+      Object.entries(finding.data).map(([key, value]) => [
+        key,
+        typeof value === 'string' ? placeholderValue(key, value) : value,
+      ]),
+    ),
+  };
 }
 
 function specFor(finding: Finding): TaskSpec {
@@ -60,7 +78,8 @@ export function buildFixTasks(
       weights[b as keyof WeightTable] - weights[a as keyof WeightTable] || a.localeCompare(b),
   );
   const drafts: Draft[] = modules.flatMap((result) =>
-    result.findings.map((finding): Draft => {
+    result.findings.map((original): Draft => {
+      const finding = sanitizeFinding(original);
       const spec = specFor(finding);
       return {
         code: finding.code,

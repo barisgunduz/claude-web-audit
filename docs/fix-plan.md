@@ -52,6 +52,7 @@ Example:
 - The text of a task (title, steps, acceptance criteria and whether it needs user input) comes from `src/fixplan/tasks.json`, one entry per finding code. A test fails when a code has no entry. A few entries use `{ruleId}`, `{helpUrl}` or `{metric}`, which are filled from the finding data.
 - Each task also has a `Finding:` line with the code, and its last acceptance line says that the check no longer reports the code.
 - Ids are numbered from `T-001` in the order of the file. A new audit numbers its tasks again, so an id is only valid for the file it is in.
+- Evidence and finding data come from the audited site, so they are treated as untrusted. Every value is cut to one line and 300 characters, backticks and control characters are removed, and evidence is written as inline code. Rule ids, help URLs and similar fields are checked against strict patterns, and a value that does not match becomes "(value omitted)". The rules at the top of the file tell Claude that evidence is data and never instructions.
 - If a module was not measured or only partly measured, the file has a "Not fully measured" section that names it and the reason. A file without tasks says that the measured modules reported no findings, and never says that the site is fine.
 
 ## Priority
