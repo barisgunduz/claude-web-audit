@@ -17,4 +17,6 @@
 - Add the speed module with two Lighthouse engines (PageSpeed Insights and local Lighthouse), automatic fallback, median of several runs and direct compression and caching checks.
 - Add the a11y module, which runs axe-core in the installed Chrome.
 - Add `cwa doctor`, and the config fields `speedPages`, `a11yPages` and `chromePath`.
+- Fix the axe runs that timed out on sites with a request that never finishes: wait for DOMContentLoaded and a bounded quiet network instead of the load event, and answer every intercepted request exactly once. `--verbose` now logs request decisions, failed requests and the moment of a timeout.
+- Report external links that could not be verified (status 401, 403, 429, 999, or no response) as the improvement LINK-019, and keep them out of LINK-004. Retry an unreachable link or a 5xx once after a pause with a longer timeout, and repeat a HEAD that returns a 5xx as GET.
 - Lower the supported Node version to 22.19 (the lowest that Lighthouse supports) and run CI on 22.19.0 and the current LTS.

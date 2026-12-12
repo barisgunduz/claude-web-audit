@@ -32,7 +32,7 @@ Some topics could be reported twice. Each one has one owner, so the same issue i
 | LINK-001 | important | {count} internal URLs return a 4xx client error. | Fix the link, or restore or redirect the missing page. |
 | LINK-002 | important (critical on the home page) | {count} internal URLs return a 5xx server error. | Fix the server error. The home page returning 5xx is critical. |
 | LINK-003 | important (critical on the home page) | {count} internal URLs did not respond (timeout or connection error). | Check server capacity and the URL. The home page not responding is critical. |
-| LINK-004 | important | {count} external links are broken. | Update or remove the links. Statuses 401, 403, 429 and 999 are not reported because they are usually bot blocks. |
+| LINK-004 | important | {count} external links are broken. | Update or remove the links. Broken means 404, 410 or another 4xx, a 5xx that stayed after one retry, or a DNS name that does not exist. Links that could not be verified are reported under LINK-019 and never here. |
 | LINK-005 | important | {count} URLs go through more than 3 redirects. | Point the old address straight at the final address. |
 | LINK-006 | important | {count} URLs end in a redirect loop. | Fix the redirect rules so the chain ends on a page. |
 | LINK-007 | improvement | {count} internal links point to a URL that redirects. | Update the links to the final address. |
@@ -47,6 +47,7 @@ Some topics could be reported twice. Each one has one owner, so the same issue i
 | LINK-016 | improvement | {count} tel links are invalid. | Use tel:+ followed by the number. |
 | LINK-017 | improvement | {count} links use generic anchor text such as "click here" or "read more". | Describe the destination in the link text. |
 | LINK-018 | improvement | {count} linked pages are blocked by robots.txt and were not crawled. | Allow the pages in robots.txt or remove the links. |
+| LINK-019 | improvement | {count} external links could not be verified. | Open the listed links in a browser. Reasons: status 401, 403, 429 or 999 (usually a block for automated clients), or no response at all (timeout, connection reset, TLS certificate that could not be verified, for example a server that leaves out its intermediate certificate). An unreachable link is tried again once after a short pause with a longer timeout. Not counted as broken. |
 
 ## ssl
 

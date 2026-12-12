@@ -101,6 +101,7 @@ async function prepareBrowserWork(
           delayMs: settings.delay,
           allowPrivate: input.allowPrivate,
           signal: deps.signal,
+          ...(input.log && { log: input.log }),
         })
       : undefined);
   return { ...(lab && { lab }), ...(axe && { axe }) };

@@ -18,7 +18,7 @@ Each module scores 0 to 100. Default weights are in the last column and can be c
 
 | Module | Checks | Finding codes | State |
 | --- | --- | --- | --- |
-| `links` | 9 | 18 | implemented |
+| `links` | 9 | 19 | implemented |
 | `ssl` | 5 | 14 | implemented |
 | `headers` | 3 | 12 | implemented |
 | `seo` | 9 | 47 | implemented |
@@ -35,7 +35,7 @@ Every code is listed with its severity and fix in [checks.md](checks.md). The cr
 - A page can be affected by a limit. When the page limit is reached, the checks that depend on inbound links (orphan pages and link distribution) report "not measured" and say why.
 - The email module checks the host name without `www`. For a site on a subdomain, SPF, DMARC and MX records often live on the parent domain, so these findings can be false positives there.
 - "Content readable without JavaScript" is a heuristic with low confidence. It compares the static text with script and root element signs.
-- Statuses 401, 403, 429 and 999 on external links are not reported as broken, because sites often return them to automated clients.
+- External links are sorted into broken (LINK-004) and could not be verified (LINK-019). Statuses 401, 403, 429 and 999, and any case where no response arrived (timeout, connection reset, TLS failure), are "could not be verified", because sites often block automated clients and some servers send an incomplete certificate chain that browsers repair and Node does not. A HEAD request that fails or returns a 5xx is repeated as GET, and an unreachable link or a 5xx is tried once more after a pause with a longer timeout before it is judged.
 - AI bot names and purposes come from each vendor's own documentation, with the source URL next to each entry in `src/modules/ai/bots.ts`. The Content-Signal syntax follows the Cloudflare announcement of 2025-09-24, because the formal specification page could not be read. Unrecognized signal names are reported as unrecognized, not as errors in the file.
 - Blocked AI training bots are listed in the facts, and not reported as findings. Blocked search and user-triggered bots are reported as an improvement.
 
@@ -43,6 +43,7 @@ Every code is listed with its severity and fix in [checks.md](checks.md). The cr
 
 - The speed module has two parts. The Lighthouse part (metrics and audits) measures the home page and the most linked pages, on mobile and desktop. The header part checks compression and caching of the HTML and up to 30 same-site static assets from response headers, and needs no browser. If only one part can run, the module is "partial" and says why.
 - Lighthouse numbers differ between PageSpeed Insights and a local run, and between runs. That is expected. See [speed-and-engines.md](speed-and-engines.md).
+- axe-core waits for DOMContentLoaded and then up to 10 seconds for the network to go quiet, not for the load event. One resource that never answers (seen with an image optimizer on a real site) would otherwise keep the load event from firing. A page that cannot be tested makes the module "partial", and it is "not measured" only when no page could be tested.
 - The a11y module runs axe-core in Chrome on up to `a11yPages` pages. Automated checks find only part of the accessibility problems. A page with no axe findings can still have problems, such as unclear wording or a bad reading order.
 - Lighthouse 13 replaced several older audits with "insight" audits. This tool uses the audits that exist in the installed Lighthouse version. When Lighthouse is updated, `audit-findings.json` may need new audit ids.
 - Chrome launched by the tool visits the pages that were crawled, and page scripts run as in any browser. Requests from the browser to private addresses are blocked in the axe runs. Local Lighthouse runs cannot be filtered in the same way, so audit only sites that you trust.
