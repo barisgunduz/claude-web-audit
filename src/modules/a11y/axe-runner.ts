@@ -1,11 +1,14 @@
 import axe from 'axe-core';
-import puppeteer from 'puppeteer-core';
-import { isPrivateHost } from '../../crawler/address.js';
+import puppeteer, { type HTTPRequest } from 'puppeteer-core';
 import { launchChrome, type ChromeHandle, type LaunchOptions } from '../../engines/chrome.js';
+import { handleRequest } from './request-policy.js';
 import type { AxeImpact, AxePageResult, AxeRun, AxeRunner, AxeViolation } from './axe-types.js';
 
 export const SETTLE_MS = 1000;
 export const NAVIGATION_TIMEOUT_MS = 30_000;
+/** How long the network must be quiet before axe runs, and the longest wait for that. */
+export const NETWORK_IDLE_MS = 500;
+export const NETWORK_WAIT_MS = 10_000;
 const MAX_NODES_PER_RULE = 200;
 const IMPACTS = new Set<string>(['minor', 'moderate', 'serious', 'critical']);
 
@@ -18,6 +21,9 @@ export interface AxeRunnerOptions {
   allowPrivate: boolean;
   settleMs?: number;
   navigationTimeoutMs?: number;
+  networkWaitMs?: number;
+  /** Verbose log. Gets request decisions, failed requests and the timeout moment. */
+  log?: ((message: string) => void) | undefined;
   noSandbox?: boolean;
   signal?: AbortSignal | undefined;
   launch?: (options: LaunchOptions) => Promise<ChromeHandle>;
@@ -62,6 +68,10 @@ function readViolations(raw: unknown): AxeViolation[] {
   });
 }
 
+function describe(error: unknown): string {
+  return error instanceof Error ? (error.message.split('\n')[0] ?? 'failed') : 'failed';
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -73,6 +83,8 @@ function sleep(ms: number): Promise<void> {
 export function createAxeRunner(options: AxeRunnerOptions): AxeRunner {
   const settle = options.settleMs ?? SETTLE_MS;
   const timeout = options.navigationTimeoutMs ?? NAVIGATION_TIMEOUT_MS;
+  const networkWait = options.networkWaitMs ?? NETWORK_WAIT_MS;
+  const log = options.log;
   const launch = options.launch ?? launchChrome;
 
   return {
@@ -109,13 +121,35 @@ export function createAxeRunner(options: AxeRunnerOptions): AxeRunner {
     try {
       await page.setUserAgent({ userAgent: options.userAgent });
       await page.setRequestInterception(true);
+      const pending = new Set<HTTPRequest>();
       page.on('request', (request) => {
-        const blocked = !options.allowPrivate && isPrivateHost(new URL(request.url()).hostname);
-        void (blocked ? request.abort('blockedbyclient') : request.continue()).catch(
-          () => undefined,
-        );
+        pending.add(request);
+        void handleRequest(request, { allowPrivate: options.allowPrivate, log });
       });
-      await page.goto(url, { waitUntil: 'load', timeout });
+      page.on('requestfinished', (request) => pending.delete(request));
+      page.on('requestfailed', (request) => {
+        pending.delete(request);
+        log?.(`a11y requestfailed ${request.failure()?.errorText ?? 'unknown'}`);
+      });
+      page.on('console', (message) => {
+        if (message.type() === 'error')
+          log?.(`a11y console error: ${message.text().slice(0, 200)}`);
+      });
+      try {
+        // The load event waits for every resource. One resource that never answers would block
+        // it for good, and the server rendered HTML is complete at DOMContentLoaded.
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout });
+      } catch (error) {
+        log?.(`a11y navigation failed for ${url}: ${describe(error)}`);
+        for (const request of pending) log?.(`a11y still pending: ${new URL(request.url()).host}`);
+        throw error;
+      }
+      // Best effort. Late scripts get a short time to settle, a hung request does not hold us.
+      await page
+        .waitForNetworkIdle({ idleTime: NETWORK_IDLE_MS, timeout: networkWait })
+        .catch(() => {
+          log?.(`a11y network not idle after ${networkWait} ms, ${pending.size} requests pending`);
+        });
       await sleep(settle);
       await page.evaluate(axe.source);
       return { url, violations: readViolations(await page.evaluate(COLLECT)) };
@@ -123,7 +157,7 @@ export function createAxeRunner(options: AxeRunnerOptions): AxeRunner {
       return {
         url,
         violations: [],
-        error: error instanceof Error ? (error.message.split('\n')[0] ?? 'failed') : 'failed',
+        error: describe(error),
       };
     } finally {
       await page.close().catch(() => undefined);

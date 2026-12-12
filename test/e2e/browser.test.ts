@@ -34,6 +34,25 @@ const CLEAN_PAGE = `<!doctype html>
 <body><main><h1>Clean page</h1><p style="color:#111;background:#fff">Text with strong contrast.</p><button>Save</button></main></body>
 </html>`;
 
+const MIXED_PAGE = `<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Mixed</title></head>
+<body>
+<main>
+  <h1>Mixed resources</h1>
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <iframe src="/frame" title="Inner frame"></iframe>
+  <iframe src="about:blank" title="Blank frame"></iframe>
+  <img src="/hang.png" alt="Never finishes">
+  <script src="/slow.js"></script>
+  <script>
+    const url = URL.createObjectURL(new Blob(['self.postMessage(1)'], { type: 'text/javascript' }));
+    new Worker(url);
+  </script>
+</main>
+</body>
+</html>`;
+
 let server: Server;
 let base = '';
 const hits: string[] = [];
@@ -68,6 +87,24 @@ describe.skipIf(!enabled)('browser tests (CWA_E2E=1)', () => {
             'base64',
           ),
         );
+        return;
+      }
+      if (request.url === '/slow.js') {
+        setTimeout(() => {
+          response.writeHead(200, { 'content-type': 'text/javascript' });
+          response.end('window.slowLoaded = true;');
+        }, 1500);
+        return;
+      }
+      if (request.url === '/hang.png') return; // Never answers, like the image optimizer of a real site.
+      if (request.url === '/frame') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(CLEAN_PAGE);
+        return;
+      }
+      if (request.url === '/mixed') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(MIXED_PAGE);
         return;
       }
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -150,6 +187,27 @@ describe.skipIf(!enabled)('browser tests (CWA_E2E=1)', () => {
     expect(clean?.error).toBeUndefined();
     expect(clean?.violations).toEqual([]);
     expect(await chromeProfiles()).toEqual(before);
+  }, 120_000);
+
+  it('tests a page with data, blob, about and iframe requests and one request that never finishes', async () => {
+    const messages: string[] = [];
+    const runner = createAxeRunner({
+      chromePath,
+      userAgent: 'claude-web-audit/test',
+      delayMs: 0,
+      allowPrivate: true,
+      settleMs: 100,
+      networkWaitMs: 4000,
+      log: (message) => messages.push(message),
+    });
+    const run = await runner.run([`${base}/mixed`]);
+    const page = run.pages[0];
+    expect(page?.error).toBeUndefined();
+    const ids = page?.violations.map((violation) => violation.id) ?? [];
+    expect(ids).toContain('html-has-lang');
+    // Chrome does not route blob requests through interception. The worker must not break the page.
+    expect(messages).toContain('a11y request scheme=data continued');
+    expect(messages.some((message) => message.includes('network not idle'))).toBe(true);
   }, 120_000);
 
   it('blocks requests to private addresses unless the audited site is private', async () => {
