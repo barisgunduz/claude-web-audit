@@ -42,7 +42,7 @@ domain + settings
       +-> FIX_PLAN.md
 ```
 
-`audit.json` is the only input of the report, the card and the social images. They never run their own measurements, so they can never disagree. In this version `audit.json` has the schema version `0-interim`. Step 5 finalizes it.
+`audit.json` is the only input of the report, the card and the social images. They never run their own measurements, so they can never disagree. `audit.json` has the schema version `1`. Its `scores` block is described in [scoring.md](scoring.md).
 
 ## Findings and messages
 

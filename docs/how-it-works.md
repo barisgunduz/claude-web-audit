@@ -24,9 +24,9 @@ Nine modules read the crawl result and run their own checks (speed and a11y also
 
 ## 5. Score
 
-Each module scores 0 to 100. The total is a weighted average of the modules that were measured. Weights of modules that were not measured are removed and the rest are renormalized. The report says so.
+Each module scores 0 to 100. The total is a weighted average of the modules that were measured. Weights of modules that were not measured are removed and the rest are renormalized. The report says so, and the coverage tells how much of the weight was scored. The formula is in [scoring.md](scoring.md).
 
-Every finding has an id, a module, a severity (critical, important or improvement) and evidence URLs.
+Every finding has a code (its id), a module, a severity (critical, important or improvement) and evidence URLs.
 
 ## 6. Write outputs
 
@@ -34,7 +34,7 @@ All outputs come from one file, `audit.json`. The PDF report, the summary card a
 
 ## 7. Print a summary
 
-The chat summary is at most 10 lines: the total score, the top 5 findings and the file paths.
+The chat summary is at most 10 lines: the total score with its coverage, the module scores, the top 5 findings and the file paths.
 
 ## 8. Fix and verify
 

@@ -53,8 +53,21 @@ Each audit writes to `audits/<domain>/<date>/`:
 - `report.pdf`, the full report
 - `summary-card.png` and `summary-card.pdf`, a one-screen summary
 - `social-1.png` to `social-3.png`, only with `--social`
-- `audit.json`, the machine-readable result
+- `audit.json`, the machine-readable result, with the module scores, the total and the coverage
 - `FIX_PLAN.md`, ordered tasks for Claude
+
+The terminal summary looks like this (a module that was not fully measured is marked and never shown as clean):
+
+```text
+Audit of example.com: 40 pages crawled in 31.2s
+Total score: 78 of 100, coverage 90%. Findings: 1 critical, 6 important, 9 improvement
+Modules: speed 71, seo 84, links 90, ssl 100, a11y 60, headers 72, content 87, ai 90, email not measured
+Speed engine: lighthouse (Lighthouse 13.0.0), 3 run(s), median
+  SSL-003 critical: The certificate expired on 2026-11-30.
+Output: audits/example.com/2026-12-12/audit.json
+```
+
+How the scores are built: [docs/scoring.md](docs/scoring.md).
 
 ## Requirements
 

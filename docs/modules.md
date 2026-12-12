@@ -1,6 +1,6 @@
 # Modules
 
-Each module scores 0 to 100. Default weights are in the last column and can be changed in the config file.
+Each module scores 0 to 100. Default weights are in the last column and can be changed in the config file. The formula, the statuses and the known limits are in [scoring.md](scoring.md).
 
 | Module | What it checks | Weight |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Every code is listed with its severity and fix in [checks.md](checks.md). The cr
 
 ## How to read the results
 
+- A module that is partial or not measured never reads as clean. Partial modules are scored from what was measured and say so. Modules that were not measured have no score (not 0) and are left out of the total, and the coverage in `audit.json` and in the summary shows how much of the weight was scored.
 - A page can be affected by a limit. When the page limit is reached, the checks that depend on inbound links (orphan pages and link distribution) report "not measured" and say why.
 - The email module checks the host name without `www`. For a site on a subdomain, SPF, DMARC and MX records often live on the parent domain, so these findings can be false positives there.
 - "Content readable without JavaScript" is a heuristic with low confidence. It compares the static text with script and root element signs.
