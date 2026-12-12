@@ -1,5 +1,5 @@
 import { makeFinding, outcome, stripTrailingSlash } from '../../checks/support.js';
-import { BLOCKED_MESSAGE } from '../../crawler/http.js';
+import { classifyExternalLink } from '../../crawler/external.js';
 import { toCanonicalOrigin } from '../../crawler/url.js';
 import type { Check, CheckContext } from '../../model/check.js';
 import type { PageRecord } from '../../model/crawl.js';
@@ -21,9 +21,6 @@ const GENERIC_TEXT = new Set([
   'find out more',
   'check it out',
 ]);
-
-/** Statuses that sites return to automated clients while the link works for people. */
-const UNVERIFIABLE = new Set([401, 403, 429, 999]);
 
 function pageIndex(context: CheckContext): Map<string, PageRecord> {
   const index = new Map<string, PageRecord>();
@@ -74,7 +71,9 @@ const internalStatus: Check = {
       (sum, page) => sum + page.links.filter((l) => l.internal).length,
       0,
     );
-    const unverifiable = crawl.externalLinks.filter((link) => UNVERIFIABLE.has(link.status)).length;
+    const unverifiable = crawl.externalLinks.filter(
+      (link) => classifyExternalLink(link).kind === 'unverifiable',
+    ).length;
     return outcome(findings, {
       pagesCrawled: crawl.pages.length,
       internalLinksFound: internalLinks,
@@ -88,20 +87,21 @@ const internalStatus: Check = {
 const externalStatus: Check = {
   id: 'links.external-status',
   module: 'links',
-  codes: ['LINK-004'],
+  codes: ['LINK-004', 'LINK-019'],
   run({ crawl }) {
-    const broken = crawl.externalLinks.filter(
-      (link) =>
-        link.error !== BLOCKED_MESSAGE &&
-        !UNVERIFIABLE.has(link.status) &&
-        (link.status === 0 || link.status >= 400),
-    );
-    const evidence = broken.map(
-      (link) => `${link.url} (${link.status === 0 ? 'no response' : link.status})`,
-    );
-    return outcome(
-      evidence.length > 0 ? [makeFinding('links', 'LINK-004', 'important', evidence)] : [],
-    );
+    const broken: string[] = [];
+    const unverifiable: string[] = [];
+    for (const link of crawl.externalLinks) {
+      const verdict = classifyExternalLink(link);
+      if (verdict.kind === 'broken') broken.push(`${link.url} (${verdict.reason})`);
+      if (verdict.kind === 'unverifiable') unverifiable.push(`${link.url} (${verdict.reason})`);
+    }
+    return outcome([
+      ...(broken.length > 0 ? [makeFinding('links', 'LINK-004', 'important', broken)] : []),
+      ...(unverifiable.length > 0
+        ? [makeFinding('links', 'LINK-019', 'improvement', unverifiable)]
+        : []),
+    ]);
   },
 };
 

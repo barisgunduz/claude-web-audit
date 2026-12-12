@@ -77,10 +77,19 @@ describe('links.external-status', () => {
     const result = await check('external-status').run(makeContext(crawl));
     expect(result.findings[0]?.evidence).toEqual([
       'https://b.test/ (404)',
-      'https://c.test/ (no response)',
       'https://f.test/ (503)',
     ]);
     expect(result.findings[0]?.code).toBe('LINK-004');
+    const unverifiable = result.findings.find((finding) => finding.code === 'LINK-019');
+    expect(unverifiable?.severity).toBe('improvement');
+    expect(unverifiable?.data).toMatchObject({ count: 3 });
+    expect(unverifiable?.evidence.map((entry) => entry.split(' ')[0])).toEqual([
+      'https://c.test/',
+      'https://d.test/',
+      'https://e.test/',
+    ]);
+    // An unverifiable link is never listed as broken.
+    expect(result.findings[0]?.evidence.join()).not.toContain('c.test');
   });
 });
 

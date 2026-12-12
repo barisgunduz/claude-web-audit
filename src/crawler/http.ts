@@ -45,6 +45,8 @@ export interface RequestOptions {
   method?: 'GET' | 'HEAD';
   body?: BodyMode;
   maxBytes?: number;
+  /** Replaces the client timeout for this request, for a retry that is allowed to be slower. */
+  timeoutMs?: number;
 }
 
 export interface HttpResponse {
@@ -145,6 +147,11 @@ export class HttpClient {
     this.delayMs = Math.max(this.delayMs, ms);
   }
 
+  /** Waits with the clock of this client, so tests that inject a sleep stay fast. */
+  pause(ms: number): Promise<void> {
+    return this.sleep(ms);
+  }
+
   private async waitForTurn(host: string): Promise<void> {
     const now = this.now();
     const start = Math.max(now, this.nextSlot.get(host) ?? 0);
@@ -170,7 +177,7 @@ export class HttpClient {
     }
     await this.waitForTurn(target.host);
 
-    const timeout = AbortSignal.timeout(this.options.timeoutMs);
+    const timeout = AbortSignal.timeout(request.timeoutMs ?? this.options.timeoutMs);
     const signal = stop ? AbortSignal.any([timeout, stop]) : timeout;
     const started = this.now();
     const method = request.method ?? 'GET';

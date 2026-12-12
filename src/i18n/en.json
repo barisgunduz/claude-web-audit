@@ -30,6 +30,7 @@
   "finding.LINK-016": "{count} tel links are invalid.",
   "finding.LINK-017": "{count} links use generic anchor text such as \"click here\" or \"read more\".",
   "finding.LINK-018": "{count} linked pages are blocked by robots.txt and were not crawled.",
+  "finding.LINK-019": "{count} external links could not be verified.",
   "finding.SSL-001": "The site is not served over HTTPS.",
   "finding.SSL-002": "The TLS connection to the host failed ({reason}).",
   "finding.SSL-003": "The certificate expired on {validTo}.",

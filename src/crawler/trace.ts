@@ -10,6 +10,7 @@ export interface TraceOptions {
   body?: BodyMode;
   maxBytes?: number;
   maxHops?: number;
+  timeoutMs?: number;
 }
 
 export interface TraceResult {
@@ -36,6 +37,7 @@ export async function traceUrl(
         ...(options.method && { method: options.method }),
         ...(options.body && { body: options.body }),
         ...(options.maxBytes !== undefined && { maxBytes: options.maxBytes }),
+        ...(options.timeoutMs !== undefined && { timeoutMs: options.timeoutMs }),
       });
     } catch (error) {
       const message = error instanceof HttpError ? error.message : 'Request failed';
