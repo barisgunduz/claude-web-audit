@@ -148,7 +148,7 @@ The file starts with rules for Claude:
 - Tasks that need user input are placed last and are asked about, not guessed.
 - When all tasks are done, run `/cwa recheck` and report the comparison.
 
-Each task has this shape: id (T-014), title, priority (P0 to P3), module, status checkbox, evidence URLs, why, numbered steps, acceptance criteria, verify command (`/cwa verify T-014`), needs-user-input flag.
+Each task has this shape: id (T-014), title, priority (P0 to P3), module, status checkbox, evidence URLs, why, numbered steps, acceptance criteria, verify command (`/cwa verify T-014`), needs-user-input flag, and the finding code. Tasks are ordered by priority and module, with user-input tasks last. Modules that were not fully measured are named in the file.
 
 Example:
 
@@ -157,6 +157,7 @@ Example:
     - Status: [ ] open
     - Priority: P1
     - Module: seo
+    - Finding: SEO-004
     - Needs user input: no
     - Evidence:
       - https://example.com/services

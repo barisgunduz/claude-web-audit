@@ -1,6 +1,6 @@
 # How it works
 
-This page describes the pipeline from a domain name to the output files. The crawler, all nine modules and `audit.json` work today. Scoring, the report, the card, the social images and `FIX_PLAN.md` come in later steps.
+This page describes the pipeline from a domain name to the output files. The crawler, all nine modules, scoring, `audit.json` and `FIX_PLAN.md` work today. The report, the card and the social images come in later steps.
 
 ## 1. Normalize the domain
 

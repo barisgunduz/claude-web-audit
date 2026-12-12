@@ -58,7 +58,7 @@ The audit command (`cwa <domain>`) runs the crawler and all nine modules. It use
 - The speed and a11y modules need Chrome for local Lighthouse and axe-core. If Chrome is missing, the modules report "not measured" and point to `cwa doctor`.
 - The PageSpeed API key is read from the `PSI_API_KEY` environment variable only. The Chrome path can come from `chromePath` in the config file or from `CHROME_PATH`.
 
-The audit writes `audits/<domain>/<date>/audit.json` (schema version `1`) and prints a summary of at most 10 lines: the total score and coverage, the module scores (partial and not measured modules are marked), the engine that was used and any fallback, and the top 5 findings. Ctrl+C stops the crawl and closes Chrome, and the findings so far are still written.
+The audit writes `audits/<domain>/<date>/audit.json` (schema version `1`) and `FIX_PLAN.md` (unless `--no-fix-plan`), and prints a summary of at most 10 lines: the total score and coverage, the module scores (partial and not measured modules are marked), the engine that was used and any fallback, and the top 5 findings. Ctrl+C stops the crawl and closes Chrome, and the findings so far are still written.
 
 `cwa doctor` checks the environment and exits with 0 when everything that the chosen engine needs is available, and with 1 otherwise. It uses `--engine` and `--config`.
 

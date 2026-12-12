@@ -25,6 +25,7 @@ Example:
     - Status: [ ] open
     - Priority: P1
     - Module: seo
+    - Finding: SEO-004
     - Needs user input: no
     - Evidence:
       - https://example.com/services
@@ -43,9 +44,28 @@ Example:
 
     Verify: /cwa verify T-014
 
+## How the file is built
+
+`audit.json` is written first, then `FIX_PLAN.md` in the same folder (skip it with `--no-fix-plan`). The generator is `src/fixplan/`. It is a pure function of the findings, the scores and the weights, so the same audit gives the same file.
+
+- One task per finding. A finding with many URLs is one task that lists them (the first 10 and a note for the rest).
+- The text of a task (title, steps, acceptance criteria and whether it needs user input) comes from `src/fixplan/tasks.json`, one entry per finding code. A test fails when a code has no entry. A few entries use `{ruleId}`, `{helpUrl}` or `{metric}`, which are filled from the finding data.
+- Each task also has a `Finding:` line with the code, and its last acceptance line says that the check no longer reports the code.
+- Ids are numbered from `T-001` in the order of the file. A new audit numbers its tasks again, so an id is only valid for the file it is in.
+- If a module was not measured or only partly measured, the file has a "Not fully measured" section that names it and the reason. A file without tasks says that the measured modules reported no findings, and never says that the site is fine.
+
+## Priority
+
+| Finding severity | Priority |
+| --- | --- |
+| critical | P0 |
+| important | P1 |
+| improvement in a module with weight 10 or more (speed, seo, links, ssl, a11y) | P2 |
+| improvement in a module with weight below 10 (headers, content, ai, email) | P3 |
+
 ## Ordering
 
-Tasks are ordered by priority. Tasks that touch the same file are grouped together, so Claude opens each file once. Tasks that need user input come last.
+Tasks that do not need user input come first, then the ones that do. Inside each group the order is priority, then module (heaviest weight first, so tasks on the same files sit together), then code.
 
 ## Verification
 
