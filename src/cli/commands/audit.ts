@@ -1,5 +1,6 @@
 import { runAudit as runAuditPipeline } from '../../audit/run.js';
-import { buildSummary, writeAuditJson } from '../../audit/output.js';
+import { auditFolder, buildSummary, writeAuditJson } from '../../audit/output.js';
+import { writeFixPlan } from '../../fixplan/index.js';
 import { loadConfigFile } from '../../config/load.js';
 import { resolveSettings } from '../../config/resolve.js';
 import { DEFAULTS } from '../params.js';
@@ -43,8 +44,12 @@ export async function runAudit({
       ...(log && { log }),
     });
     const now = deps.now?.() ?? new Date();
-    const file = await writeAuditJson(run, settings, version, deps.cwd ?? process.cwd(), now);
-    io.stdout(`${buildSummary(run, file).join('\n')}\n`);
+    const cwd = deps.cwd ?? process.cwd();
+    const files = [await writeAuditJson(run, settings, version, cwd, now)];
+    if (settings.outputs.fixPlan) {
+      files.push(await writeFixPlan(run, version, auditFolder(run, settings, cwd, now)));
+    }
+    io.stdout(`${buildSummary(run, files).join('\n')}\n`);
     return EXIT_OK;
   } finally {
     process.off('SIGINT', onInterrupt);
