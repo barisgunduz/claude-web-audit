@@ -15,6 +15,10 @@ import type {
 export const READABLE_SCHEMA = '1';
 /** A stored audit above this size is refused. A real one is well below it. */
 export const MAX_AUDIT_BYTES = 20 * 1024 * 1024;
+/** What a domain, a version or an engine name may look like. These values are printed. */
+const HOST_NAME = /^[A-Za-z0-9.-]{1,253}$/;
+const LABEL = /^[A-Za-z0-9._+-]{1,64}$/;
+const FINDING_CODE = /^[A-Z0-9]{2,6}-\d{3}$/;
 const STATUSES: readonly StoredStatus[] = ['measured', 'partial', 'not_measured'];
 const METRICS = ['fcp', 'lcp', 'tbt', 'cls', 'speedIndex'];
 
@@ -48,6 +52,10 @@ function num(value: unknown, what: string): number {
 
 function nullableNum(value: unknown, what: string): number | null {
   return value === null || value === undefined ? null : num(value, what);
+}
+
+function labelled(value: unknown, pattern: RegExp, what: string): string {
+  return typeof value === 'string' && pattern.test(value) ? value : bad(`${what} is not valid`);
 }
 
 function arr(value: unknown, what: string): unknown[] {
@@ -134,10 +142,17 @@ function readTasks(value: unknown): StoredTask[] {
     if (!isObject(entry)) return [];
     const { id, code, module, priority } = entry;
     if (typeof id !== 'string' || !/^T-\d{3,}$/.test(id)) return [];
-    if (typeof code !== 'string' || typeof priority !== 'string') return [];
+    if (typeof code !== 'string' || !FINDING_CODE.test(code)) return [];
+    if (typeof priority !== 'string' || !/^P[0-3]$/.test(priority)) return [];
     if (typeof module !== 'string' || !isModuleName(module)) return [];
     return [{ id, code, module, priority }];
   });
+}
+
+function labelList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string' && LABEL.test(item))
+    : [];
 }
 
 function stringList(value: unknown): string[] {
@@ -194,8 +209,8 @@ export function parseStoredAudit(text: string): StoredAudit {
 
   return {
     schemaVersion: schema,
-    toolVersion: str(tool.version, 'the tool version'),
-    domain: str(root.domain, 'the domain'),
+    toolVersion: labelled(tool.version, LABEL, 'the tool version'),
+    domain: labelled(root.domain, HOST_NAME, 'the domain'),
     date: startedAt.slice(0, 10),
     config: readConfig({
       domain: settings.domain,
@@ -221,8 +236,8 @@ export function parseStoredAudit(text: string): StoredAudit {
     coverage: num(scores.coverage, 'the coverage'),
     weights,
     modules: readModules(root),
-    engines: stringList(isObject(scores.speedEngine) ? scores.speedEngine.engines : []),
-    lighthouseVersions: stringList(
+    engines: labelList(isObject(scores.speedEngine) ? scores.speedEngine.engines : []),
+    lighthouseVersions: labelList(
       isObject(scores.speedEngine) ? scores.speedEngine.lighthouseVersions : [],
     ),
     runsPerPage: nullableNum(speedMethod.runsPerPage, 'the runs per page'),

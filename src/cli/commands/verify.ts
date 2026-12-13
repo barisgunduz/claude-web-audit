@@ -2,6 +2,7 @@ import { runAudit as runAuditPipeline } from '../../audit/run.js';
 import { listAuditFolders, readStoredAudit, StoredAuditError } from '../../compare/index.js';
 import { resolveSettings } from '../../config/resolve.js';
 import { createTranslator } from '../../i18n/index.js';
+import { cleanValue } from '../../fixplan/sanitize.js';
 import { renderFinding } from '../../i18n/messages.js';
 import { judgeTask } from '../../verify/judge.js';
 import {
@@ -63,13 +64,13 @@ export async function runVerify(context: CommandContext): Promise<number> {
       task,
       run.modules.find((entry) => entry.module === task.module),
     );
-    const label = `${task.id} (${task.code})`;
+    const label = `${task.id} (${cleanValue(task.code)})`;
     switch (verdict.kind) {
       case 'passed':
         io.stdout(`${label} passed. The finding is gone in a new measurement of ${task.module}.\n`);
         return EXIT_OK;
       case 'failed': {
-        const message = renderFinding(verdict.finding, createTranslator('en'));
+        const message = cleanValue(renderFinding(verdict.finding, createTranslator('en')));
         io.stdout(
           [
             `${label} is not fixed yet. ${message}`,
