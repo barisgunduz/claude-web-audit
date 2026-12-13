@@ -2,10 +2,10 @@ import { barHtml, scoreTone, type Tone } from './components.js';
 import { esc } from './html.js';
 import { formatDelta, moduleChange, type ReportModel, type SpeedRow } from './model.js';
 
-/** The small change next to a score. Nothing is shown when there is no earlier score to compare with. */
+/** The small change next to a score. Nothing is shown without an earlier score or when the score did not change. */
 export function deltaHtml(change: { delta: number | null } | undefined): string {
-  if (change?.delta === null || change === undefined) return '';
-  const direction = change.delta > 0 ? 'up' : change.delta < 0 ? 'down' : 'flat';
+  if (change === undefined || change.delta === null || change.delta === 0) return '';
+  const direction = change.delta > 0 ? 'up' : 'down';
   return `<span class="delta delta-${direction}">${formatDelta(change.delta)}</span>`;
 }
 

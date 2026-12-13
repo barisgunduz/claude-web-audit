@@ -93,7 +93,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:var(--tint);padding:5
 .row .name{font-weight:600}
 .row .value{text-align:right;font-weight:700}
 .row .value.small{font-size:17px;font-weight:600}
-.delta{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.delta{display:inline;margin-left:8px;font-size:15px;font-weight:600;color:var(--muted)}
 .delta-up{color:var(--ok)}
 .delta-down{color:var(--accent)}
 .row.off .name{color:var(--muted)}

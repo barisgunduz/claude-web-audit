@@ -397,7 +397,7 @@ describe('comparison columns', () => {
     const html = cardHtml(withComparison(comparison()));
     expect(html).toContain('+10 since 2026-11-01');
     expect(html).toContain('delta delta-up">+15');
-    expect(html).toContain('delta delta-flat">0');
+    expect(html.match(/class="delta /g)).toHaveLength(1);
   });
 
   it('says the total is not comparable when it has no delta', () => {
