@@ -1,6 +1,7 @@
 import { runAudit as runAuditPipeline } from '../../audit/run.js';
 import { auditFolder, buildSummary, writeAuditJson } from '../../audit/output.js';
 import { writeFixPlan } from '../../fixplan/index.js';
+import { writeReports } from '../../report/index.js';
 import { loadConfigFile } from '../../config/load.js';
 import { resolveSettings } from '../../config/resolve.js';
 import { DEFAULTS } from '../params.js';
@@ -49,6 +50,15 @@ export async function runAudit({
     if (settings.outputs.fixPlan) {
       files.push(await writeFixPlan(run, version, auditFolder(run, settings, cwd, now)));
     }
+    const folder = auditFolder(run, settings, cwd, now);
+    const reports = await writeReports(run, settings, version, now, folder, {
+      ...(deps.chrome && { chrome: deps.chrome }),
+      ...(deps.renderer && { renderer: deps.renderer }),
+      env,
+      signal: controller.signal,
+    });
+    files.push(...reports.files);
+    if (reports.notice) io.stderr(`${reports.notice}\n`);
     io.stdout(`${buildSummary(run, files).join('\n')}\n`);
     return EXIT_OK;
   } finally {

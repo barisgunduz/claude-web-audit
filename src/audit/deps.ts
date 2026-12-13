@@ -6,6 +6,7 @@ import type { DoctorDeps } from '../doctor/index.js';
 import type { FetchFunction } from '../crawler/http.js';
 import type { TlsProbe } from '../crawler/tls.js';
 import type { DnsResolver } from '../modules/email/dns.js';
+import type { JobRenderer } from '../report/render.js';
 
 /** Things the audit gets from outside. Tests replace them so that nothing touches the internet. */
 export interface AuditDeps {
@@ -30,6 +31,8 @@ export interface AuditDeps {
   axe?: AxeRunner;
   /** Replaces the Chrome lookup. */
   chrome?: ChromeLookup;
+  /** Replaces the Chrome that writes the PDF and the images. */
+  renderer?: JobRenderer;
   /** Replaces parts of the doctor environment, for example its network calls. */
   doctor?: Partial<DoctorDeps>;
 }

@@ -21,6 +21,14 @@ export function rateMetric(name: MetricName, formFactor: FormFactor, value: numb
   return value <= limits.poor ? 'needs-improvement' : 'poor';
 }
 
+/** The good and poor limits of a metric, in the unit of the metric. */
+export function metricLimits(
+  name: MetricName,
+  formFactor: FormFactor,
+): { good: number; poor: number } {
+  return thresholds.metrics[name][formFactor];
+}
+
 export function metricLabel(name: MetricName): string {
   return thresholds.metrics[name].label;
 }

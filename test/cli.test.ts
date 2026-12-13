@@ -301,7 +301,9 @@ describe('audit command', () => {
   it('prints progress only with --verbose', async () => {
     const quiet = capture();
     await run(['example.test', '--pages', '2', '--delay', '0'], quiet.io, NO_ENV, deps());
-    expect(quiet.err()).toBe('');
+    // Only the notice about the missing Chrome, no progress lines.
+    expect(quiet.err()).not.toContain('Running module');
+    expect(quiet.err()).toContain('Chrome was not found');
     const verbose = capture();
     await run(
       ['example.test', '--pages', '2', '--delay', '0', '--verbose'],
