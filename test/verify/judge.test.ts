@@ -64,7 +64,8 @@ describe('judgeTask', () => {
       result([finding([`https://example.test/\u001b[31mred\nnext${'x'.repeat(400)}`])], 'measured'),
     );
     const [item] = verdict.kind === 'failed' ? verdict.remaining : [];
-    expect(item).not.toMatch(/[\u001b\n]/);
+    expect(item).not.toContain('\u001b');
+    expect(item).not.toContain('\n');
     expect((item ?? '').length).toBeLessThanOrEqual(300);
   });
 });

@@ -39,6 +39,6 @@ describe('skill', () => {
   });
 
   it('uses no dashes that the author style forbids', () => {
-    expect(text).not.toMatch(/[–—]/);
+    expect(text).not.toMatch(/[\u2013\u2014]/);
   });
 });
