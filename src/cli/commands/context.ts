@@ -13,12 +13,7 @@ export interface CommandContext {
 
 export const EXIT_OK = 0;
 export const EXIT_USAGE = 1;
-export const EXIT_NOT_IMPLEMENTED = 2;
-
-export const NOT_IMPLEMENTED_MESSAGE =
-  'This command is not implemented yet. See SCOPE.md for the roadmap.';
-
-export function reportNotImplemented(io: Io): number {
-  io.stderr(`${NOT_IMPLEMENTED_MESSAGE}\n`);
-  return EXIT_NOT_IMPLEMENTED;
-}
+/** `cwa verify`: the finding is still there. */
+export const EXIT_VERIFY_FAILED = 3;
+/** `cwa verify`: the module could not be measured fully, so nothing can be said. */
+export const EXIT_VERIFY_UNKNOWN = 4;

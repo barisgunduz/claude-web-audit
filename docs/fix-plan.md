@@ -14,6 +14,10 @@ The file starts with these rules:
 - Tasks that need user input are placed last and are asked about, not guessed.
 - When all tasks are done, run `/cwa recheck` and report the comparison.
 
+## Task ids
+
+The ids (`T-001` and so on) are numbered per audit. `audit.json` lists them in `fixTasks` (id, code, module, priority), so `cwa verify T-014` finds the finding code of the task in the newest audit. After a new audit the numbering starts again, so use the ids of the file you are working from.
+
 ## Task format
 
 Each task has an id, a title, a priority (P0 to P3), a module, a status checkbox, evidence URLs, the reason, numbered steps, acceptance criteria, a verify command and a flag for user input.

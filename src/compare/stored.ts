@@ -8,6 +8,7 @@ import type {
   StoredModule,
   StoredSpeedMetric,
   StoredStatus,
+  StoredTask,
 } from './types.js';
 
 /** The only schema version this code reads. */
@@ -127,6 +128,18 @@ function readSpeedMetrics(modules: unknown): StoredSpeedMetric[] {
   });
 }
 
+function readTasks(value: unknown): StoredTask[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry): StoredTask[] => {
+    if (!isObject(entry)) return [];
+    const { id, code, module, priority } = entry;
+    if (typeof id !== 'string' || !/^T-\d{3,}$/.test(id)) return [];
+    if (typeof code !== 'string' || typeof priority !== 'string') return [];
+    if (typeof module !== 'string' || !isModuleName(module)) return [];
+    return [{ id, code, module, priority }];
+  });
+}
+
 function stringList(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === 'string')
@@ -217,5 +230,6 @@ export function parseStoredAudit(text: string): StoredAudit {
     pagesCrawled: Array.isArray(crawl.pages) ? crawl.pages.length : 0,
     pageLimitReached: limits.pagesCapReached === true,
     speedMetrics: readSpeedMetrics(root.modules),
+    fixTasks: readTasks(root.fixTasks),
   };
 }

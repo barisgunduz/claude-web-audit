@@ -37,6 +37,7 @@ export function storedAudit(overrides: Partial<StoredAudit> = {}): StoredAudit {
     pagesCrawled: 10,
     pageLimitReached: false,
     speedMetrics: [],
+    fixTasks: [],
     ...overrides,
   };
 }

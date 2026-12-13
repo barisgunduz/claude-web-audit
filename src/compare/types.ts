@@ -12,6 +12,14 @@ export interface StoredFinding {
   count: number;
 }
 
+/** A task of FIX_PLAN.md as the audit file lists it. */
+export interface StoredTask {
+  id: string;
+  code: string;
+  module: ModuleName;
+  priority: string;
+}
+
 export interface StoredModule {
   module: ModuleName;
   status: StoredStatus;
@@ -49,6 +57,8 @@ export interface StoredAudit {
   pagesCrawled: number;
   pageLimitReached: boolean;
   speedMetrics: StoredSpeedMetric[];
+  /** The tasks of FIX_PLAN.md with their ids. Empty for an audit written before they were listed. */
+  fixTasks: StoredTask[];
 }
 
 export interface ValueChange<T> {

@@ -124,6 +124,20 @@ describe('parseStoredAudit', () => {
     expect(() => parseStoredAudit(text)).toThrow(message);
   });
 
+  it('reads the task list and drops entries that are not valid', () => {
+    const fixTasks = [
+      { id: 'T-001', code: 'SEO-001', module: 'seo', priority: 'P0' },
+      { id: 'task one', code: 'SEO-002', module: 'seo', priority: 'P1' },
+      { id: 'T-003', code: 'SEO-003', module: 'nope', priority: 'P1' },
+      { id: 'T-004', code: 7, module: 'seo', priority: 'P1' },
+      'T-005',
+    ];
+    expect(parse(audit({ fixTasks })).fixTasks).toEqual([
+      { id: 'T-001', code: 'SEO-001', module: 'seo', priority: 'P0' },
+    ]);
+    expect(parse(audit()).fixTasks).toEqual([]);
+  });
+
   it('refuses a file over the size limit before it parses it', () => {
     expect(() => parseStoredAudit(' '.repeat(MAX_AUDIT_BYTES + 1))).toThrow('too large');
   });

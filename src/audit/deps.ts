@@ -21,6 +21,8 @@ export interface AuditDeps {
   signal?: AbortSignal;
   /** The environment. PSI_API_KEY and CHROME_PATH are read from here and nowhere else. */
   env?: NodeJS.ProcessEnv;
+  /** Replaces the question prompt of `cwa init`, for tests. */
+  ask?: (question: string) => Promise<string>;
   /** Replaces the PageSpeed Insights transport. */
   psiFetch?: PsiFetch;
   /** Time limit of one PageSpeed Insights request, for tests. */

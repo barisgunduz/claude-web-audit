@@ -71,8 +71,8 @@ The PageSpeed API key is never a parameter. It is read only from the `PSI_API_KE
 | --- | --- |
 | `/cwa init` | Creates the config file by asking for domain, prepared-by name, language and page limit |
 | `/cwa doctor` | Checks the environment (Chrome, Lighthouse, API key present, network) and names what is missing |
-| `/cwa fix [audit]` | Makes Claude work through `FIX_PLAN.md` |
-| `/cwa verify <task-id>` | Re-measures the acceptance criteria of one task |
+| `/cwa fix [audit]` | Makes Claude work through `FIX_PLAN.md`. The command names the file and prints the instruction, and the `/cwa` skill does the work. |
+| `/cwa verify <task-id>` | Re-measures the module of one task and checks that its finding is gone (exit code 0 passed, 3 still there, 4 not verifiable) |
 | `/cwa recheck` | Re-runs the audit with the same settings and automatically compares it with the previous audit (same as running the audit with `--compare last`) |
 | `/cwa compare <a> <b>` | Compares two stored audits |
 | `/cwa list` | Lists stored audits for a domain |
