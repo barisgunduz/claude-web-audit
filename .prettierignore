@@ -3,3 +3,5 @@ coverage/
 node_modules/
 package-lock.json
 *.md
+# Output of a real audit, kept exactly as the tool wrote it
+docs/examples/audit.json
