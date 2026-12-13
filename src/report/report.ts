@@ -58,6 +58,10 @@ ${gaugeSvg(model.total, { size: 200, stroke: 22, ...(center !== undefined && { c
 function summary(model: ReportModel): string {
   const { t } = model;
   const figures = [
+    [
+      model.total === null ? t('report.summary.notScored') : `${model.total}`,
+      t('report.summary.total'),
+    ],
     [model.counts.critical, t('severity.critical')],
     [model.counts.important, t('severity.important')],
     [model.counts.improvement, t('severity.improvement')],
@@ -74,7 +78,7 @@ function summary(model: ReportModel): string {
   return `<section id="executive-summary" class="page">
 <h2>${esc(t('report.summary.title'))}</h2>
 <div class="figures">${figures.map(([value, caption]) => `<div class="figure"><div class="value">${value}</div><div class="caption">${esc(caption)}</div></div>`).join('')}</div>
-<p class="muted">${esc(t('report.summary.coverageNote'))}</p>
+<p class="muted">${esc(`${t('report.summary.coverage')}: ${model.coverage}%. ${t('report.summary.coverageNote')}`)}</p>
 ${warning}
 <h3>${esc(t('report.summary.topFindings'))}</h3>
 ${top}

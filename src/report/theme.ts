@@ -57,7 +57,7 @@ body{font-size:11.5px}
 h2{font-size:20px;margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--accent)}
 h3{font-size:14px;margin:16px 0 6px}
 .lead{margin:10px 0 14px}
-.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.figures{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
 .figure{background:var(--tint);border-radius:10px;padding:12px 14px}
 .figure .value{font-size:24px;font-weight:700}
 .figure .caption{color:var(--muted);font-size:.9em}
