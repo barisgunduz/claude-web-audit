@@ -311,3 +311,22 @@ describe('audit --fail-under', () => {
     expect(await run(['example.test', ...FAST], capture().io, NO_ENV, deps(DAY_ONE))).toBe(0);
   });
 });
+
+describe('audit with an output folder that cannot be used', () => {
+  it('stops with a clear error before the crawl starts', async () => {
+    await writeFile(join(folder, 'audits'), 'a file, not a folder');
+    let requests = 0;
+    const counting = deps(DAY_ONE);
+    const output = capture();
+    const code = await run(['example.test', ...FAST], output.io, NO_ENV, {
+      ...counting,
+      fetchImpl: (...args) => {
+        requests += 1;
+        return site.fetchImpl(...args);
+      },
+    });
+    expect(code).toBe(1);
+    expect(output.err()).toContain('The output folder "./audits" cannot be written');
+    expect(requests).toBe(0);
+  });
+});

@@ -29,3 +29,4 @@
 - Lower the supported Node version to 22.19 (the lowest that Lighthouse supports) and run CI on 22.19.0 and the current LTS.
 - Fix `list`, `fix`, `verify`, `recheck` and `--compare last` for a site whose canonical host has "www." while the domain that was typed does not: an audit is stored under the canonical host, and these commands looked for the typed name and found nothing.
 - Make `--fail-under` work. It was read but never used. An audit below the limit, or without a total score, now exits with code 5 after it has written its files.
+- Check the output folder before the crawl starts. A folder that cannot be written used to fail after the whole audit with "something unexpected went wrong", and now stops at once with the folder name and the error code.

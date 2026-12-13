@@ -1,5 +1,10 @@
 import { runAudit as runAuditPipeline } from '../../audit/run.js';
-import { auditFolder, buildSummary, writeAuditJson } from '../../audit/output.js';
+import {
+  auditFolder,
+  buildSummary,
+  ensureOutputFolder,
+  writeAuditJson,
+} from '../../audit/output.js';
 import { compareWithPrevious } from '../../compare/index.js';
 import { writeFixPlan } from '../../fixplan/index.js';
 import { writeReports } from '../../report/index.js';
@@ -47,6 +52,7 @@ export async function executeAudit(
             io.stderr(`${message}\n`);
           }
         : undefined;
+    await ensureOutputFolder(settings.out, deps.cwd ?? process.cwd());
     const run = await runAuditPipeline({
       settings,
       version,

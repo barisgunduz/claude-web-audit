@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { safeFolderName } from '../audit/output.js';
+import { bareHost } from '../crawler/url.js';
 import { MAX_AUDIT_BYTES, parseStoredAudit, StoredAuditError } from './stored.js';
 import type { StoredAudit } from './types.js';
 
@@ -13,14 +14,9 @@ export interface AuditLocation {
   cwd: string;
 }
 
-/** A host name without a leading "www.", so that `example.com` and `www.example.com` are one site. */
-function siteName(host: string): string {
-  return host.toLowerCase().replace(/^www\./, '');
-}
-
 /** True when two host names are the same site, ignoring case and a leading "www.". */
 export function isSameSite(first: string, second: string): boolean {
-  return siteName(first) === siteName(second);
+  return bareHost(first) === bareHost(second);
 }
 
 /**
@@ -28,7 +24,7 @@ export function isSameSite(first: string, second: string): boolean {
  * may carry "www." while the domain that was typed does not, so both spellings are read.
  */
 export async function listAuditFolders(domain: string, where: AuditLocation): Promise<string[]> {
-  const site = siteName(domain);
+  const site = bareHost(domain);
   const root = resolve(where.cwd, where.out);
   const found: { date: string; folder: string }[] = [];
   for (const host of [site, `www.${site}`]) {
