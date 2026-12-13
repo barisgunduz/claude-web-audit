@@ -38,7 +38,7 @@ cwa list [domain]
 | `--out <dir>` | `./audits` | Output folder |
 | `--config <file>` | `cwa.config.json` | Config file. A missing default file is ignored, a missing file given with this flag is an error. |
 | `--delay <ms>` | `250` | Wait between requests, 0 to 60000 |
-| `--fail-under <n>` | none | Exit with an error code if the total score is below n (for CI) |
+| `--fail-under <n>` | none | Exit with code 5 if the total score is below n, or if no total could be made (for CI). The files are written first |
 | `--verbose` | off | Print detailed logs |
 | `-h`, `--help` | | Show help |
 | `-v`, `--version` | | Show the version |
@@ -108,6 +108,8 @@ Unknown fields are rejected. A secret in the config file is rejected with a poin
 | --- | --- |
 | 0 | Success, including `--help` and `--version` |
 | 1 | Invalid input, invalid config or an unexpected error |
-| 2 | The command is not implemented yet |
+| 3 | `verify`: the finding is still there |
+| 4 | `verify`: the module could not be measured fully, so nothing can be said |
+| 5 | `--fail-under`: the total score is below the limit, or no total could be made. The files are still written |
 
 `cwa doctor` uses 0 for ready and 1 for not ready.

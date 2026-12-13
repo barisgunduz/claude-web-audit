@@ -263,3 +263,51 @@ describe('compare command', () => {
     expect(output.err()).toContain('No audit file could be read');
   });
 });
+
+describe('audit --fail-under', () => {
+  async function totalScore(): Promise<number> {
+    const written = await run(['example.test', ...FAST], capture().io, NO_ENV, deps(DAY_ONE));
+    expect(written).toBe(0);
+    const scores = (await readJson(auditFile('2026-11-20'))).scores as { total: number };
+    return scores.total;
+  }
+
+  it('exits 0 when the total reaches the limit, and 5 one point above it', async () => {
+    const total = await totalScore();
+    await rm(join(folder, 'audits'), { recursive: true, force: true });
+    const atLimit = capture();
+    expect(
+      await run(
+        ['example.test', ...FAST, '--fail-under', String(total)],
+        atLimit.io,
+        NO_ENV,
+        deps(DAY_ONE),
+      ),
+    ).toBe(0);
+    const above = capture();
+    expect(
+      await run(
+        ['example.test', ...FAST, '--fail-under', String(total + 1)],
+        above.io,
+        NO_ENV,
+        deps(DAY_ONE),
+      ),
+    ).toBe(5);
+    expect(above.err()).toContain(
+      `The total score is ${total}, which is below the limit of ${total + 1}`,
+    );
+  });
+
+  it('still writes the audit when the score is below the limit', async () => {
+    const output = capture();
+    expect(
+      await run(['example.test', ...FAST, '--fail-under', '100'], output.io, NO_ENV, deps(DAY_ONE)),
+    ).toBe(5);
+    expect(await readJson(auditFile('2026-11-20'))).toHaveProperty('scores');
+    expect(output.out()).toContain('Total score:');
+  });
+
+  it('does not fail without the flag', async () => {
+    expect(await run(['example.test', ...FAST], capture().io, NO_ENV, deps(DAY_ONE))).toBe(0);
+  });
+});

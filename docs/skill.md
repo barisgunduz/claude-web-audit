@@ -44,3 +44,4 @@ If you always use the same options, write a small skill of your own that runs `/
 | 1 | A usage, config or input error, or `doctor` found something missing |
 | 3 | `verify` only: the finding is still there |
 | 4 | `verify` only: the module could not be measured fully, so nothing can be said |
+| 5 | An audit with `--fail-under`: the total is below the limit or could not be made. The files are written |
