@@ -6,6 +6,7 @@ import { buildFixTasks, type FixTask } from '../fixplan/index.js';
 import type { AuditRun } from '../audit/run.js';
 import { createTranslator, type Translate } from '../i18n/index.js';
 import { renderFinding } from '../i18n/messages.js';
+import { translateReason } from '../i18n/reasons.js';
 import type { Severity } from '../model/finding.js';
 import { formatMetric, metricLimits, rateMetric, type Rating } from '../modules/speed/rating.js';
 import { sortFindings, type ModuleScore } from '../scoring/index.js';
@@ -142,6 +143,7 @@ export function buildReportModel(
   });
   const modules: ReportModule[] = scores.modules.map((entry) => ({
     ...entry,
+    reason: entry.reason === null ? null : translateReason(entry.reason, settings.language, t),
     label: t(`module.${entry.module}`),
     findingList: sorted.filter((finding) => finding.module === entry.module).map(toReportFinding),
   }));
@@ -149,6 +151,7 @@ export function buildReportModel(
   for (const finding of sorted) counts[finding.severity] += 1;
   const rows = speedRows(run);
   const speedEntry = scores.modules.find((entry) => entry.module === 'speed');
+  const speedReason = speedEntry?.reason ?? run.lab?.reason ?? undefined;
   const axeFact = run.modules.find((result) => result.module === 'a11y')?.facts.axeVersion;
   const axeVersion = typeof axeFact === 'string' ? axeFact : undefined;
 
@@ -171,7 +174,8 @@ export function buildReportModel(
     crawlStopped: run.crawl.limits.stopped,
     speed: {
       measured: rows.length > 0 && speedEntry?.score !== null && speedEntry !== undefined,
-      reason: speedEntry?.reason ?? run.lab?.reason ?? undefined,
+      reason:
+        speedReason === undefined ? undefined : translateReason(speedReason, settings.language, t),
       statement: run.lab ? describeMethod(run.lab.method) : undefined,
       rows,
     },

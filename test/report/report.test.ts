@@ -184,6 +184,17 @@ describe('not measured and partial modules', () => {
     expect(reportHtml(model())).not.toContain('The crawl was stopped');
   });
 
+  it('shows the reason of a not measured module in Turkish when the report is Turkish', () => {
+    const run = makeRun([
+      result('a11y', [], 'not_measured', 'a11y.run: There are no crawled HTML pages to test.'),
+    ]);
+    const html = reportHtml(model(makeSettings({ language: 'tr' }), run));
+    expect(html).toContain('a11y.run: Test edilecek taranmış HTML sayfası yok.');
+    expect(reportHtml(model(makeSettings(), run))).toContain(
+      'a11y.run: There are no crawled HTML pages to test.',
+    );
+  });
+
   it('only says "No findings." for a module that was fully measured', () => {
     const html = reportHtml(model());
     const ssl = html.slice(html.indexOf('<h3>SSL</h3>'));

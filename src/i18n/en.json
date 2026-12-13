@@ -259,5 +259,21 @@
   "report.caveat.strategy": "The speed strategy differs.",
   "report.caveat.speedPages": "The number of pages measured for speed differs.",
   "card.compare": "{delta} since {date}",
-  "card.compareNone": "Total not comparable with {date}"
+  "card.compareNone": "Total not comparable with {date}",
+  "reason.noHtmlPagesTest": "There are no crawled HTML pages to test.",
+  "reason.noHtmlPagesCheck": "There are no crawled HTML pages to check.",
+  "reason.homePageUnreadable": "The home page could not be read",
+  "reason.dkimNoSelectors": "DKIM is not measured because no selectors are set (email.dkimSelectors in the config file)",
+  "reason.noHtmlPagesCrawled": "No HTML pages were crawled",
+  "reason.notFoundTestFailed": "The 404 test request failed",
+  "reason.lighthouseNotRun": "Lighthouse measurements were not run.",
+  "reason.noStaticAsset": "No static asset could be fetched.",
+  "reason.noHttps": "The site is not served over HTTPS, so there is no certificate to check",
+  "reason.inboundPageLimit": "The page limit was reached, so inbound links are incomplete",
+  "reason.inboundStopped": "The crawl was stopped, so inbound links are incomplete",
+  "reason.noChromeAxe": "Chrome was not found, so axe-core could not run. Run \"cwa doctor\" to see what is missing.",
+  "reason.dnsFailed": "DNS lookup failed",
+  "reason.noPagesToMeasure": "There are no pages to measure.",
+  "reason.noChromeLab": "No usable Chrome was found. Run \"cwa doctor\" to see what is missing.",
+  "reason.noChromeNoKey": "PSI_API_KEY is not set and no usable Chrome was found. Run \"cwa doctor\" to see what is missing."
 }
