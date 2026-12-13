@@ -63,7 +63,7 @@ Audit of www.barisgunduz.com: 150 pages crawled in 59.7s (page limit reached)
 Total score: 80 of 100, coverage 100%. Findings: 0 critical, 17 important, 24 improvement
 Modules: links 87 (partial), ssl 100, headers 51, seo 53, content 97 (partial), speed 90, a11y 84, email 77 (partial), ai 94
 Speed engine: lighthouse (Lighthouse 13.6.0), 3 run(s), median
-  SEO-004 important: 1 pages have no meta description.
+  SEO-004 important: 1 page has no meta description.
   SEO-039 important: 2 sitemap URLs are not the canonical version.
   SPD-002 important: Largest Contentful Paint is poor on 4 and needs improvement on 0 measurements.
   SPD-020 important: 6 measurements report render-blocking resources (estimated savings up to 1350 ms).

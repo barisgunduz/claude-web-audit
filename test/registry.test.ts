@@ -106,7 +106,7 @@ describe('renderFinding', () => {
   });
   it('keeps a placeholder that has no data, and falls back to the code for an unknown finding', () => {
     expect(renderFinding(makeFinding('seo', 'SEO-019', 'improvement', ['x']), translate)).toBe(
-      '1 pages miss Open Graph tags ({tags}).',
+      '1 page misses Open Graph tags ({tags}).',
     );
     expect(renderFinding(makeFinding('seo', 'SEO-999', 'improvement', []), translate)).toBe(
       'finding.SEO-999',
@@ -121,7 +121,7 @@ describe('renderFinding', () => {
   it('falls back to English when a language file has no message', () => {
     const translate = createTranslator('xx', { en: DICTIONARIES.en ?? {}, xx: {} });
     expect(renderFinding(makeFinding('links', 'LINK-001', 'important', ['a']), translate)).toBe(
-      '1 internal URLs return a 4xx client error.',
+      '1 internal URL returns a 4xx client error.',
     );
   });
 });
