@@ -93,6 +93,9 @@ body{width:1920px;height:1080px;overflow:hidden;background:var(--tint);padding:5
 .row .name{font-weight:600}
 .row .value{text-align:right;font-weight:700}
 .row .value.small{font-size:17px;font-weight:600}
+.delta{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.delta-up{color:var(--ok)}
+.delta-down{color:var(--accent)}
 .row.off .name{color:var(--muted)}
 .speed-rows{display:flex;flex-direction:column;gap:26px}
 .speed-row{display:grid;grid-template-columns:90px 1fr 190px;align-items:center;gap:18px;font-size:22px}

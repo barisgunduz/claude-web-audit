@@ -1,6 +1,13 @@
 import { barHtml, scoreTone, type Tone } from './components.js';
 import { esc } from './html.js';
-import type { ReportModel, SpeedRow } from './model.js';
+import { formatDelta, moduleChange, type ReportModel, type SpeedRow } from './model.js';
+
+/** The small change next to a score. Nothing is shown when there is no earlier score to compare with. */
+export function deltaHtml(change: { delta: number | null } | undefined): string {
+  if (change?.delta === null || change === undefined) return '';
+  const direction = change.delta > 0 ? 'up' : change.delta < 0 ? 'down' : 'flat';
+  return `<span class="delta delta-${direction}">${formatDelta(change.delta)}</span>`;
+}
 
 /** One row per module: name, bar and score. A module without a score says so and has an empty bar. */
 export function healthRowsHtml(model: ReportModel): string {
@@ -8,7 +15,7 @@ export function healthRowsHtml(model: ReportModel): string {
     const off = entry.score === null;
     const value = off
       ? `<span class="value small">${esc(model.t('status.notMeasured'))}</span>`
-      : `<span class="value tone-text tone-${scoreTone(entry.score)}">${entry.score}${entry.partial ? '*' : ''}</span>`;
+      : `<span class="value tone-text tone-${scoreTone(entry.score)}">${entry.score}${entry.partial ? '*' : ''}${deltaHtml(moduleChange(model, entry.module))}</span>`;
     return `<div class="row${off ? ' off' : ''}"><span class="name">${esc(entry.label)}</span>${barHtml((entry.score ?? 0) / 100, scoreTone(entry.score))}${value}</div>`;
   });
   const partial =

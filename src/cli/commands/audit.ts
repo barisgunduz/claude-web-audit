@@ -61,6 +61,7 @@ export async function executeAudit(
       ...(deps.renderer && { renderer: deps.renderer }),
       env,
       signal: controller.signal,
+      ...(comparison && { comparison }),
     });
     files.push(...reports.files);
     if (reports.notice) io.stderr(`${reports.notice}\n`);

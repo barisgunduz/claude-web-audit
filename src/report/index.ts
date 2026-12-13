@@ -1,3 +1,4 @@
+import type { Comparison } from '../compare/types.js';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { AuditDeps } from '../audit/deps.js';
@@ -30,10 +31,11 @@ export function planJobs(
   version: string,
   date: Date,
   folder: string,
+  comparison?: Comparison,
 ): RenderJob[] {
   const { outputs } = settings;
   if (!outputs.pdf && !outputs.card && !outputs.social) return [];
-  const model = buildReportModel(run, settings, version, date);
+  const model = buildReportModel(run, settings, version, date, comparison);
   const jobs: RenderJob[] = [];
   if (outputs.pdf) {
     jobs.push({
@@ -71,9 +73,9 @@ export async function writeReports(
   version: string,
   date: Date,
   folder: string,
-  deps: Pick<AuditDeps, 'chrome' | 'env' | 'signal' | 'renderer'>,
+  deps: Pick<AuditDeps, 'chrome' | 'env' | 'signal' | 'renderer'> & { comparison?: Comparison },
 ): Promise<ReportResult> {
-  const jobs = planJobs(run, settings, version, date, folder);
+  const jobs = planJobs(run, settings, version, date, folder, deps.comparison);
   if (jobs.length === 0) return { files: [] };
   let render: JobRenderer | undefined = deps.renderer;
   if (!render) {

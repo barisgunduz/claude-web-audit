@@ -1,3 +1,4 @@
+import type { Comparison, ScoreChange } from '../compare/types.js';
 import type { Settings } from '../config/types.js';
 import { describeMethod } from '../engines/measure.js';
 import type { FormFactor, MetricName } from '../engines/types.js';
@@ -76,6 +77,8 @@ export interface ReportModel {
   axeVersion: string | undefined;
   topFindings: ReportFinding[];
   tasks: FixTask[];
+  /** The change since an earlier audit. Null when no comparison was asked for or possible. */
+  comparison: Comparison | null;
 }
 
 function speedRows(run: AuditRun): SpeedRow[] {
@@ -115,6 +118,7 @@ export function buildReportModel(
   settings: Settings,
   version: string,
   date: Date,
+  comparison?: Comparison,
 ): ReportModel {
   const t = createTranslator(settings.language);
   const { scores } = run;
@@ -171,6 +175,7 @@ export function buildReportModel(
     axeVersion,
     topFindings: sorted.slice(0, 5).map(toReportFinding),
     tasks: buildFixTasks(run.modules, scores.weights),
+    comparison: comparison ?? null,
   };
 }
 
@@ -183,4 +188,14 @@ export function fillText(
     const value = values[name];
     return value === undefined ? placeholder : String(value);
   });
+}
+
+/** The change of one module, or undefined when there is no comparison or the module is unknown. */
+export function moduleChange(model: ReportModel, module: string): ScoreChange | undefined {
+  return model.comparison?.modules.find((entry) => entry.module === module)?.score;
+}
+
+/** A delta as text with its sign, such as +3, -2 or 0. */
+export function formatDelta(delta: number): string {
+  return delta > 0 ? `+${delta}` : `${delta}`;
 }
