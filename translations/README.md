@@ -18,4 +18,4 @@ Write the values the way a native speaker would write them. Do not translate wor
 
 Each language gets a folder here, such as `translations/tr/`. It holds the translated README, the how-it-works guidance, the examples and small screenshots. These files are community documentation, so the English files stay the source of truth.
 
-Turkish comes first. The Turkish files are written in step 11 of the roadmap.
+Turkish comes first and is complete. [`tr/`](tr/README.md) holds the Turkish README, the how-it-works page and the demo page with two screenshots made with `--lang tr`. The Turkish report, card and social images use the messages in `src/i18n/tr.json`, which has every key of `en.json`, finding messages included. A test fails when a key or a placeholder is missing.

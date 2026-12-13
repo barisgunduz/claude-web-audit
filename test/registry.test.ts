@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import en from '../src/i18n/en.json' with { type: 'json' };
-import { createTranslator } from '../src/i18n/index.js';
+import { createTranslator, DICTIONARIES } from '../src/i18n/index.js';
 import { renderFinding } from '../src/i18n/messages.js';
 import { MODULE_NAMES } from '../src/modules/names.js';
 import { CHECKS, checkCodes, MODULES } from '../src/modules/registry.js';
@@ -112,9 +112,16 @@ describe('renderFinding', () => {
       'finding.SEO-999',
     );
   });
-  it('falls back to English when the Turkish file has no message', () => {
+  it('renders a finding in Turkish', () => {
     expect(
       renderFinding(makeFinding('links', 'LINK-001', 'important', ['a']), createTranslator('tr')),
-    ).toBe('1 internal URLs return a 4xx client error.');
+    ).toBe('1 iç URL 4xx istemci hatası veriyor.');
+  });
+
+  it('falls back to English when a language file has no message', () => {
+    const translate = createTranslator('xx', { en: DICTIONARIES.en ?? {}, xx: {} });
+    expect(renderFinding(makeFinding('links', 'LINK-001', 'important', ['a']), translate)).toBe(
+      '1 internal URLs return a 4xx client error.',
+    );
   });
 });
