@@ -8,7 +8,7 @@ import type { Comparison } from './types.js';
 
 export { compareAudits } from './compare.js';
 export { describeChange } from './format.js';
-export { listAuditFolders, loadPreviousAudit, readStoredAudit } from './load.js';
+export { isSameSite, listAuditFolders, loadPreviousAudit, readStoredAudit } from './load.js';
 export { parseStoredAudit, StoredAuditError } from './stored.js';
 export type * from './types.js';
 

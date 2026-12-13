@@ -13,20 +13,37 @@ export interface AuditLocation {
   cwd: string;
 }
 
-/** The dated folders of one domain, newest first. A missing domain folder gives an empty list. */
+/** A host name without a leading "www.", so that `example.com` and `www.example.com` are one site. */
+function siteName(host: string): string {
+  return host.toLowerCase().replace(/^www\./, '');
+}
+
+/** True when two host names are the same site, ignoring case and a leading "www.". */
+export function isSameSite(first: string, second: string): boolean {
+  return siteName(first) === siteName(second);
+}
+
+/**
+ * The dated folders of one site, newest first. An audit is stored under the canonical host, which
+ * may carry "www." while the domain that was typed does not, so both spellings are read.
+ */
 export async function listAuditFolders(domain: string, where: AuditLocation): Promise<string[]> {
-  const base = join(resolve(where.cwd, where.out), safeFolderName(domain));
-  let names: string[];
-  try {
-    names = await readdir(base);
-  } catch {
-    return [];
+  const site = siteName(domain);
+  const root = resolve(where.cwd, where.out);
+  const found: { date: string; folder: string }[] = [];
+  for (const host of [site, `www.${site}`]) {
+    const base = join(root, safeFolderName(host));
+    let names: string[];
+    try {
+      names = await readdir(base);
+    } catch {
+      continue;
+    }
+    for (const name of names) {
+      if (DATE_FOLDER.test(name)) found.push({ date: name, folder: join(base, name) });
+    }
   }
-  return names
-    .filter((name) => DATE_FOLDER.test(name))
-    .sort()
-    .reverse()
-    .map((name) => join(base, name));
+  return found.sort((a, b) => b.date.localeCompare(a.date)).map((entry) => entry.folder);
 }
 
 /** Reads one audit.json after a size check. `target` is an audit folder or the file itself. */
@@ -68,7 +85,7 @@ export async function loadPreviousAudit(
 ): Promise<StoredAudit> {
   const target = spec === 'last' ? await newestFolder(domain, where) : resolve(where.cwd, spec);
   const stored = await readStoredAudit(target);
-  if (stored.domain.toLowerCase() !== domain.toLowerCase()) {
+  if (!isSameSite(stored.domain, domain)) {
     throw new StoredAuditError(
       `The stored audit is for ${stored.domain}, not ${domain}, so it cannot be compared.`,
     );
