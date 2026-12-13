@@ -15,6 +15,7 @@ src/
   modules/      one folder per module, a registry and the runner
   scoring/      module scores, total and coverage
   fixplan/      FIX_PLAN.md generator (tasks.json holds the text for each finding code)
+  compare/      reads stored audits and compares two audits (scores, findings, speed, caveats)
   report/       view model, HTML pages and the Chrome renderer for the PDF report, card and social images
   i18n/         language files, the loader and the finding message renderer
 assets/         the Inter font files (SIL Open Font License)
@@ -42,7 +43,7 @@ domain + settings
       +-> FIX_PLAN.md
 ```
 
-`audit.json` is the only input of the report, the card and the social images. They never run their own measurements, so they can never disagree. `audit.json` has the schema version `1`. Its `scores` block is described in [scoring.md](scoring.md).
+The report, the card and the social images are built from the same run data that `audit.json` is written from. They never run their own measurements, so they can never disagree. The comparison with an earlier audit reads that audit from its `audit.json` file, see [compare.md](compare.md). `audit.json` has the schema version `1`. Its `scores` block is described in [scoring.md](scoring.md).
 
 ## Findings and messages
 

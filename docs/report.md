@@ -12,7 +12,7 @@ They need Chrome, the one that is installed on your machine. Without Chrome, or 
 
 **social-1.png to social-3.png** (1080 by 1350): the score, the mobile speed bars and the module rows, in the same theme.
 
-`--compare` is not part of these files yet.
+With `--compare`, the module table gets Before and Change columns, a "Changes since" section lists resolved, new and changed findings, and the card shows the change next to each score. See [compare.md](compare.md).
 
 ## Modules that were not measured
 

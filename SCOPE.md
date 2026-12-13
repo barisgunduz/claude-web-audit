@@ -129,7 +129,7 @@ Not measured. These are reported as "not measured", and each one becomes a task 
 Folder layout under `audits/<domain>/<date>/`:
 
 - `report.pdf`: cover, executive summary with score gauges, module scores, speed, findings by module, priorities, methodology and limits, not-measured list. With `--compare` it shows before and now columns.
-- `summary-card.png` and `summary-card.pdf`: one screen, 1920x1080. Score gauges, mobile speed bars with target ticks, site health rows, three summary figures. With `--compare` it shows before and now. Without a previous audit it shows current values and found-issue counts instead of the "before" column. Items above target stay highlighted in the accent color. It reads from `audit.json` so it can never disagree with the report.
+- `summary-card.png` and `summary-card.pdf`: one screen, 1920x1080. Score gauges, mobile speed bars with target ticks, site health rows, three summary figures. With `--compare` it shows before and now. Without a previous audit it shows current values and found-issue counts instead of the "before" column. Items above target stay highlighted in the accent color. It is built from the same data as `audit.json` so it can never disagree with the report. The earlier audit of a comparison is read from its `audit.json`.
 - `social-1.png` to `social-3.png`: only with `--social`. Three 4:5 images (1080x1350) in the same theme. Image 1 is the score hero, 2 is mobile speed, 3 is site health.
 - `audit.json`: machine-readable result with modules, scores, findings, evidence, method and tool versions.
 - `FIX_PLAN.md`: ordered tasks for Claude.
