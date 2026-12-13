@@ -31,3 +31,4 @@
 - Make `--fail-under` work. It was read but never used. An audit below the limit, or without a total score, now exits with code 5 after it has written its files.
 - Check the output folder before the crawl starts. A folder that cannot be written used to fail after the whole audit with "something unexpected went wrong", and now stops at once with the folder name and the error code.
 - Say so when a crawl is stopped before it finishes (Ctrl+C). The terminal summary, the report method notes and the two inbound link checks (`links.orphans` and `content.link-distribution`, which become partial) now use the `stopped` flag that was recorded but never read. Before, an interrupted audit looked like a complete one.
+- Add `docs/validation.md`, the record of the local validation on a clean clone and an installed package, with the checklist for trying the skill by hand.

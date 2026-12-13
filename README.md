@@ -17,13 +17,13 @@ Roadmap:
 3. Crawler and checks (done)
 4. PageSpeed integration with local Lighthouse fallback (done)
 5. Scoring and findings model (done)
-6. FIX_PLAN.md generator and Claude instructions (done, in review)
-7. PDF report template, card and social slides (themeable) (done, in review)
-8. Re-audit and compare mode (done, in review)
-9. Commands, skill and hub layer (done, in review)
-10. Demo report and screenshots (done, in review)
-11. Translations folder (Turkish first)
-12. Local validation
+6. FIX_PLAN.md generator and Claude instructions (done)
+7. PDF report template, card and social slides (themeable) (done)
+8. Re-audit and compare mode (done)
+9. Commands, skill and hub layer (done)
+10. Demo report and screenshots (done)
+11. Translations folder (Turkish first) (done)
+12. Local validation (done, see [docs/validation.md](docs/validation.md))
 13. Open-source cleanup and release
 
 ## Planned usage
@@ -116,6 +116,7 @@ Audit your own sites and sites you have permission to audit. The crawler obeys r
 - [docs/speed-and-engines.md](docs/speed-and-engines.md)
 - [docs/checks.md](docs/checks.md)
 - [docs/architecture.md](docs/architecture.md)
+- [docs/validation.md](docs/validation.md), the local validation of the finished tool
 
 ## Contributing
 
