@@ -91,6 +91,15 @@ The module table with the Before and Change columns of `--compare last`. Two rea
 
 How the scores are built: [docs/scoring.md](docs/scoring.md).
 
+## Install
+
+```
+npm install -g claude-web-audit
+cwa doctor
+```
+
+`cwa doctor` checks Node.js, Chrome, Lighthouse and axe-core. To use the tool from Claude Code, install the `/cwa` skill, see [docs/skill.md](docs/skill.md). The package is not on npm until the maintainer publishes it, until then use a clone of this repository and `npm ci && npm run build`.
+
 ## Requirements
 
 - Node.js 22.19 or newer (the lowest version that Lighthouse supports). An `.nvmrc` file pins the current LTS (26).
@@ -120,7 +129,7 @@ Audit your own sites and sites you have permission to audit. The crawler obeys r
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 

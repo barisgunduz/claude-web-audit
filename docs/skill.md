@@ -10,7 +10,7 @@ Copy or link the folder into your skills folder:
 ln -s "$PWD/skills/cwa" ~/.claude/skills/cwa
 ```
 
-Use a copy instead of a link if you move the repository. Start a new Claude Code session, then type `/cwa domain.com`.
+With the npm package, the skill folder is inside the installed package: copy `$(npm root -g)/claude-web-audit/skills/cwa` to `~/.claude/skills/cwa`. Use a copy instead of a link if you move the repository. Start a new Claude Code session, then type `/cwa domain.com`.
 
 The tool itself must be reachable. Either install it so that `cwa` is on your path, or work inside a clone after `npm run build`, where the skill uses `node dist/cli/index.js`.
 

@@ -1,8 +1,16 @@
 {
   "name": "claude-web-audit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Open-source website audit for Claude Code. Crawls a site, scores SEO, speed, SSL, links, accessibility and AI visibility, then writes a report and an ordered fix plan Claude can follow.",
+  "keywords": [
+    "website-audit",
+    "seo",
+    "lighthouse",
+    "accessibility",
+    "axe-core",
+    "claude-code",
+    "cli"
+  ],
   "license": "MIT",
   "author": "Barış Gündüz",
   "repository": {
@@ -20,13 +28,25 @@
   "bin": {
     "cwa": "dist/cli/index.js"
   },
+  "files": [
+    "dist",
+    "assets",
+    "skills",
+    "docs/*.md",
+    "translations/**/*.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run lint && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "prepublishOnly": "npm run check && npm run build"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
