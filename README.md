@@ -21,7 +21,7 @@ Roadmap:
 7. PDF report template, card and social slides (themeable) (done, in review)
 8. Re-audit and compare mode (done, in review)
 9. Commands, skill and hub layer (done, in review)
-10. Demo report and screenshots
+10. Demo report and screenshots (done, in review)
 11. Translations folder (Turkish first)
 12. Local validation
 13. Open-source cleanup and release
@@ -56,16 +56,38 @@ Each audit writes to `audits/<domain>/<date>/`:
 - `audit.json`, the machine-readable result, with the module scores, the total and the coverage
 - `FIX_PLAN.md`, ordered tasks for Claude, one per finding (see [docs/fix-plan.md](docs/fix-plan.md))
 
-The terminal summary looks like this (a module that was not fully measured is marked and never shown as clean):
+The terminal summary of a real audit (the demo below) looks like this. A module that was not fully measured is marked and never shown as clean:
 
 ```text
-Audit of example.com: 40 pages crawled in 31.2s
-Total score: 78 of 100, coverage 90%. Findings: 1 critical, 6 important, 9 improvement
-Modules: speed 71, seo 84, links 90, ssl 100, a11y 60, headers 72, content 87, ai 90, email not measured
-Speed engine: lighthouse (Lighthouse 13.0.0), 3 run(s), median
-  SSL-003 critical: The certificate expired on 2026-11-30.
-Output: audits/example.com/2026-12-12/audit.json
+Audit of www.barisgunduz.com: 150 pages crawled in 59.7s (page limit reached)
+Total score: 80 of 100, coverage 100%. Findings: 0 critical, 17 important, 24 improvement
+Modules: links 87 (partial), ssl 100, headers 51, seo 53, content 97 (partial), speed 90, a11y 84, email 77 (partial), ai 94
+Speed engine: lighthouse (Lighthouse 13.6.0), 3 run(s), median
+  SEO-004 important: 1 pages have no meta description.
+  SEO-039 important: 2 sitemap URLs are not the canonical version.
+  SPD-002 important: Largest Contentful Paint is poor on 4 and needs improvement on 0 measurements.
+  SPD-020 important: 6 measurements report render-blocking resources (estimated savings up to 1350 ms).
+  SPD-022 important: 6 measurements report unused JavaScript (estimated savings up to 96 KiB).
+Output: audits/www.barisgunduz.com/2026-12-13/audit.json, audits/www.barisgunduz.com/2026-12-13/FIX_PLAN.md, ... (every file that was written)
 ```
+
+## Demo
+
+The demo is a real audit of the author's own site, [barisgunduz.com](https://www.barisgunduz.com), made on 2026-12-13 with version 0.0.0 and local Lighthouse 13.6.0. The files are in [docs/examples](docs/examples) (see [its README](docs/examples/README.md)). The site may have changed since, so the numbers describe that day only.
+
+![The summary card of the demo audit](docs/images/summary-card.png)
+
+| | |
+| --- | --- |
+| ![The total score gauge](docs/images/score-gauge.png) | ![Mobile speed bars with a tick at the target of each metric](docs/images/speed-bars.png) |
+
+The speed table of the report. Green means the metric is within the good range of Lighthouse:
+
+![The speed table of the report](docs/images/speed-table.png)
+
+The module table with the Before and Change columns of `--compare last`. Two real measurements a few minutes apart gave the same scores, so every change is 0. This shows that the tool measures the same site the same way twice. A real improvement shows up as a positive change.
+
+![The module scores with the before and change columns](docs/images/compare-table.png)
 
 How the scores are built: [docs/scoring.md](docs/scoring.md).
 
