@@ -16,7 +16,9 @@ describe('i18n', () => {
 
   it('keeps the same placeholders in every text', () => {
     const placeholders = (text: string): string[] =>
-      [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? '').sort();
+      [
+        ...new Set([...text.matchAll(/\{(\w+)(?:\|[^{}]*)?\}/g)].map((match) => match[1] ?? '')),
+      ].sort();
     const mismatched = Object.entries(tr)
       .filter(
         ([key, text]) =>
@@ -97,5 +99,41 @@ describe('i18n', () => {
 
   it('exposes the built-in languages', () => {
     expect(Object.keys(DICTIONARIES)).toEqual(['en', 'tr']);
+  });
+
+  describe('the plural form of a finding message', () => {
+    const english = createTranslator('en');
+    const render = (code: string, data: Record<string, number>): string =>
+      renderFinding({ code, module: 'seo', severity: 'important', evidence: [], data }, english);
+
+    it('reads correctly for 1 and for more than 1', () => {
+      expect(render('SEO-004', { count: 1 })).toBe('1 page has no meta description.');
+      expect(render('SEO-004', { count: 3 })).toBe('3 pages have no meta description.');
+      expect(render('LINK-019', { count: 1 })).toBe('1 external link could not be verified.');
+      expect(render('LINK-001', { count: 2 })).toBe('2 internal URLs return a 4xx client error.');
+    });
+
+    it('treats 0 as a plural', () => {
+      expect(render('SEO-004', { count: 0 })).toBe('0 pages have no meta description.');
+    });
+
+    it('gives every English message that starts with a count a singular form', () => {
+      const missing = Object.entries(en)
+        .filter(([key, text]) => key.startsWith('finding.') && text.startsWith('{count} '))
+        .filter(([, text]) => !text.includes('{count|'))
+        .map(([key]) => key);
+      expect(missing).toEqual([]);
+    });
+
+    it('never leaves a plural noun after the number 1', () => {
+      const awkward = Object.keys(en)
+        .filter((key) => key.startsWith('finding.'))
+        .filter((key) =>
+          /^1 \S+s (are|have|use|return|go|end|point|miss|skip|contain)\b/.test(
+            render(key.slice(8), { count: 1, groups: 1, pages: 1 }),
+          ),
+        );
+      expect(awkward).toEqual([]);
+    });
   });
 });
