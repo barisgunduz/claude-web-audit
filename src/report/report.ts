@@ -229,6 +229,7 @@ function methodAndLimits(model: ReportModel): string {
       pages: model.pagesCrawled,
       seconds: model.durationSeconds,
     }),
+    ...(model.crawlStopped ? [t('report.method.stopped')] : []),
     ...(model.pageLimitReached ? [t('report.method.pageLimit')] : []),
     ...(model.speed.statement === undefined
       ? []

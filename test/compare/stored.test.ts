@@ -1,43 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { rawAudit as audit } from './helpers.js';
 import { MAX_AUDIT_BYTES, parseStoredAudit, StoredAuditError } from '../../src/compare/stored.js';
-
-function audit(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
-    schemaVersion: '1',
-    tool: { name: 'claude-web-audit', version: '0.1.0' },
-    domain: 'example.test',
-    settings: {
-      domain: 'example.test',
-      pages: 10,
-      modules: ['seo'],
-      engine: 'lighthouse',
-      runs: 3,
-    },
-    method: { speed: { runsPerPage: 3 }, axeVersion: null },
-    crawl: {
-      startedAt: '2026-12-01T10:00:00.000Z',
-      pages: [{}, {}],
-      limits: { pagesCapReached: true },
-    },
-    scores: {
-      total: 80,
-      coverage: 100,
-      weights: { seo: 20 },
-      speedEngine: { engines: ['lighthouse'], lighthouseVersions: ['13.6.0'] },
-      modules: [{ module: 'seo', score: 80, status: 'measured', partial: false, reason: null }],
-    },
-    modules: [
-      {
-        module: 'seo',
-        status: 'measured',
-        findings: [
-          { code: 'SEO-001', severity: 'critical', evidence: ['a', 'b'], data: { count: 7 } },
-        ],
-      },
-    ],
-    ...overrides,
-  };
-}
 
 const parse = (value: unknown): ReturnType<typeof parseStoredAudit> =>
   parseStoredAudit(JSON.stringify(value));

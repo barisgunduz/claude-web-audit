@@ -1,8 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { access, constants, mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import type { Settings } from '../config/types.js';
 import { createTranslator } from '../i18n/index.js';
 import { renderFinding } from '../i18n/messages.js';
+import { InputError } from '../crawler/url.js';
 import type { CrawlResult } from '../model/crawl.js';
 import type { Finding, ModuleResult } from '../model/finding.js';
 import { countBySeverity } from '../scoring/module-score.js';
@@ -140,6 +141,30 @@ export function safeFolderName(host: string): string {
   return host.toLowerCase().replace(/[^a-z0-9.-]/g, '_');
 }
 
+/**
+ * Makes sure the output folder exists and can be written, before the crawl starts, so that a
+ * folder that cannot be used does not cost the minutes of a whole audit.
+ */
+export async function ensureOutputFolder(out: string, cwd: string): Promise<void> {
+  const folder = resolve(cwd, out);
+  try {
+    await mkdir(folder, { recursive: true });
+    await access(folder, constants.W_OK);
+  } catch (error) {
+    const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
+    throw new InputError(
+      `The output folder "${out}" cannot be written (${code}). Choose another folder with --out.`,
+      { cause: error },
+    );
+  }
+}
+
+/** A short note for the summary when the crawl did not see the whole site. */
+function crawlNote(run: AuditRun): string {
+  if (run.crawl.limits.stopped) return ' (stopped before it finished)';
+  return run.crawl.limits.pagesCapReached ? ' (page limit reached)' : '';
+}
+
 /** The folder of one audit: out/domain/date. */
 export function auditFolder(run: AuditRun, settings: Settings, cwd: string, date: Date): string {
   return join(
@@ -206,7 +231,7 @@ export function buildSummary(
     : '';
 
   return [
-    `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${run.crawl.limits.pagesCapReached ? ' (page limit reached)' : ''}`,
+    `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${crawlNote(run)}`,
     `Total score: ${total}${change}. Findings: ${counts.critical} critical, ${counts.important} important, ${counts.improvement} improvement`,
     `Modules: ${scores.modules.map(describeScore).join(', ')}`,
     ...engineLine(run),

@@ -17,3 +17,5 @@ export const EXIT_USAGE = 1;
 export const EXIT_VERIFY_FAILED = 3;
 /** `cwa verify`: the module could not be measured fully, so nothing can be said. */
 export const EXIT_VERIFY_UNKNOWN = 4;
+/** `cwa --fail-under`: the total score is below the limit, or no score could be made. */
+export const EXIT_BELOW_LIMIT = 5;

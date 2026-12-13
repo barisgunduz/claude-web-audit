@@ -1,4 +1,4 @@
-import { compareAudits, readStoredAudit } from '../../compare/index.js';
+import { compareAudits, isSameSite, readStoredAudit } from '../../compare/index.js';
 import { comparisonLines } from '../../compare/text.js';
 import { EXIT_OK, type CommandContext } from './context.js';
 import { resolve } from 'node:path';
@@ -11,7 +11,7 @@ export async function runCompare({ parsed, io, deps }: CommandContext): Promise<
     readStoredAudit(resolve(cwd, first ?? '')),
     readStoredAudit(resolve(cwd, second ?? '')),
   ]);
-  if (before.domain.toLowerCase() !== now.domain.toLowerCase()) {
+  if (!isSameSite(before.domain, now.domain)) {
     io.stderr(
       `Error: the audits are for ${before.domain} and ${now.domain}, so they cannot be compared.\n`,
     );

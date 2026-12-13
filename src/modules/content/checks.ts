@@ -223,8 +223,9 @@ const linkDistribution: Check = {
   codes: ['CNT-007'],
   run(context) {
     const { crawl } = context;
-    if (crawl.limits.pagesCapReached) {
-      return outcome([], undefined, 'The page limit was reached, so inbound links are incomplete');
+    if (crawl.limits.pagesCapReached || crawl.limits.stopped) {
+      const cause = crawl.limits.stopped ? 'The crawl was stopped' : 'The page limit was reached';
+      return outcome([], undefined, `${cause}, so inbound links are incomplete`);
     }
     const pages = htmlPages(context);
     // Pages with no inbound link that are in a sitemap are orphans, and links.orphans owns them.

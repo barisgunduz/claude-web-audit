@@ -174,6 +174,16 @@ describe('not measured and partial modules', () => {
     expect(html).toContain('Modules that were not fully measured');
   });
 
+  it('says in the method notes that a stopped crawl did not see every page', () => {
+    const base = makeCrawl();
+    const stopped = makeCrawl({ limits: { ...base.limits, stopped: true } });
+    const run: AuditRun = { ...makeRun(FULL, lab('mobile', 80, 3000)), crawl: stopped };
+    expect(reportHtml(model(makeSettings(), run))).toContain(
+      'The crawl was stopped before it finished, so some pages were not checked.',
+    );
+    expect(reportHtml(model())).not.toContain('The crawl was stopped');
+  });
+
   it('only says "No findings." for a module that was fully measured', () => {
     const html = reportHtml(model());
     const ssl = html.slice(html.indexOf('<h3>SSL</h3>'));

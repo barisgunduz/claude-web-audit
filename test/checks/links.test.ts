@@ -189,6 +189,23 @@ describe('links.orphans', () => {
     expect(result.findings).toEqual([]);
     expect(result.notMeasured).toContain('page limit');
   });
+
+  it('says not measured when the crawl was stopped before it finished', async () => {
+    const crawl = makeCrawl({
+      pages,
+      sitemaps: sitemap,
+      limits: {
+        pagesCap: 100,
+        pagesCapReached: false,
+        externalCap: 200,
+        externalCapReached: false,
+        stopped: true,
+      },
+    });
+    const result = await check('orphans').run(makeContext(crawl));
+    expect(result.findings).toEqual([]);
+    expect(result.notMeasured).toContain('The crawl was stopped');
+  });
 });
 
 describe('links.not-found-page', () => {

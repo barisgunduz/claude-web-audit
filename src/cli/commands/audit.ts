@@ -1,5 +1,10 @@
 import { runAudit as runAuditPipeline } from '../../audit/run.js';
-import { auditFolder, buildSummary, writeAuditJson } from '../../audit/output.js';
+import {
+  auditFolder,
+  buildSummary,
+  ensureOutputFolder,
+  writeAuditJson,
+} from '../../audit/output.js';
 import { compareWithPrevious } from '../../compare/index.js';
 import { writeFixPlan } from '../../fixplan/index.js';
 import { writeReports } from '../../report/index.js';
@@ -7,7 +12,8 @@ import { loadConfigFile } from '../../config/load.js';
 import { resolveSettings } from '../../config/resolve.js';
 import type { Settings } from '../../config/types.js';
 import { DEFAULTS } from '../params.js';
-import { EXIT_OK, type CommandContext } from './context.js';
+import type { Io } from '../io.js';
+import { EXIT_BELOW_LIMIT, EXIT_OK, type CommandContext } from './context.js';
 
 export async function runAudit(context: CommandContext): Promise<number> {
   const { parsed } = context;
@@ -17,6 +23,14 @@ export async function runAudit(context: CommandContext): Promise<number> {
     explicitConfig !== undefined,
   );
   return executeAudit(context, resolveSettings(config, parsed.options, parsed.args[0]));
+}
+
+/** The exit code of a finished audit. A total that is missing counts as below any limit. */
+function belowLimit(total: number | null, limit: number | undefined, io: Io): number {
+  if (limit === undefined || (total !== null && total >= limit)) return EXIT_OK;
+  const score = total === null ? 'No total score could be made' : `The total score is ${total}`;
+  io.stderr(`${score}, which is below the limit of ${limit} (--fail-under).\n`);
+  return EXIT_BELOW_LIMIT;
 }
 
 /** Runs the audit with settings that are already resolved, and writes every output. */
@@ -38,6 +52,7 @@ export async function executeAudit(
             io.stderr(`${message}\n`);
           }
         : undefined;
+    await ensureOutputFolder(settings.out, deps.cwd ?? process.cwd());
     const run = await runAuditPipeline({
       settings,
       version,
@@ -66,7 +81,7 @@ export async function executeAudit(
     files.push(...reports.files);
     if (reports.notice) io.stderr(`${reports.notice}\n`);
     io.stdout(`${buildSummary(run, files, comparison).join('\n')}\n`);
-    return EXIT_OK;
+    return belowLimit(run.scores.total, settings.failUnder, io);
   } finally {
     process.off('SIGINT', onInterrupt);
   }
