@@ -8,7 +8,7 @@ claude-web-audit audits a website end to end. It crawls the site, runs nine modu
 
 ## Status
 
-Under construction. The crawler and all nine modules work, including speed (PageSpeed Insights or local Lighthouse) and accessibility (axe-core). They write `audit.json` and print a summary, and `cwa doctor` checks your setup. Scoring, the PDF report, the card and the fix plan are not written yet. The other subcommands exit with code 2. The full plan is in [SCOPE.md](SCOPE.md).
+Under construction. The crawler and all nine modules work, including speed (PageSpeed Insights or local Lighthouse) and accessibility (axe-core). They write `audit.json` and print a summary, and `cwa doctor` checks your setup. Scoring, the fix plan, the PDF report, the card, the social images and compare mode (`--compare`, `recheck`, `compare`) work. `init`, `fix`, `verify` and `list` exit with code 2. The full plan is in [SCOPE.md](SCOPE.md).
 
 Roadmap:
 
@@ -19,7 +19,7 @@ Roadmap:
 5. Scoring and findings model (done)
 6. FIX_PLAN.md generator and Claude instructions (done, in review)
 7. PDF report template, card and social slides (themeable) (done, in review)
-8. Re-audit and compare mode
+8. Re-audit and compare mode (done, in review)
 9. Commands, skill and hub layer
 10. Demo report and screenshots
 11. Translations folder (Turkish first)
@@ -41,7 +41,7 @@ The main parameters:
 | `--pages N` | `150` | Maximum pages to crawl |
 | `--only a,b` / `--skip a,b` | all / none | Run or skip modules |
 | `--engine` | `auto` | `psi`, `lighthouse` or `auto` |
-| `--compare last` | none | Compare with the previous audit |
+| `--compare last` | none | Compare with the previous audit, see [docs/compare.md](docs/compare.md) |
 | `--social` | off | Write three 4:5 social images |
 
 Other commands: `/cwa init`, `/cwa doctor`, `/cwa fix`, `/cwa verify <task-id>`, `/cwa recheck`, `/cwa compare <a> <b>` and `/cwa list`. The full reference is in [docs/parameters.md](docs/parameters.md).

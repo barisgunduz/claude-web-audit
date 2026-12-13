@@ -13,7 +13,7 @@ import type { Finding, ModuleResult, ModuleStatus, Severity } from '../../src/mo
 import type { ModuleName } from '../../src/modules/names.js';
 import { scoreAudit } from '../../src/scoring/index.js';
 
-const DASHES = /[–—]/;
+const DASHES = /[\u2013\u2014]/;
 
 function finding(
   module: ModuleName,

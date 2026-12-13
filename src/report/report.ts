@@ -1,6 +1,14 @@
+import type { FindingRef } from '../compare/types.js';
 import { barHtml, gaugeSvg, pillHtml, scoreTone } from './components.js';
 import { esc, htmlDocument } from './html.js';
-import { fillText, type ReportFinding, type ReportModel, type ReportModule } from './model.js';
+import {
+  fillText,
+  formatDelta,
+  moduleChange,
+  type ReportFinding,
+  type ReportModel,
+  type ReportModule,
+} from './model.js';
 import { stylesheet } from './theme.js';
 import type { Priority } from '../fixplan/index.js';
 
@@ -85,12 +93,24 @@ ${top}
 </section>`;
 }
 
+function beforeAndChange(model: ReportModel, entry: ReportModule): string {
+  if (model.comparison === null) return '';
+  const change = moduleChange(model, entry.module);
+  if (!change) return '<td></td><td></td>';
+  const before =
+    change.before === null ? model.t('report.compare.notMeasured') : `${change.before}`;
+  const delta = change.delta === null ? '' : formatDelta(change.delta);
+  return `<td class="num">${esc(before)}</td><td class="num">${esc(delta)}</td>`;
+}
+
 function moduleTable(model: ReportModel): string {
   const { t } = model;
+  const compared = model.comparison !== null;
   const rows = model.modules.map(
     (entry) => `<tr>
 <td><strong>${esc(entry.label)}</strong></td>
 <td class="num">${scoreCell(entry)}</td>
+${beforeAndChange(model, entry)}
 <td>${barHtml((entry.score ?? 0) / 100, scoreTone(entry.score))}</td>
 <td>${esc(statusText(model, entry))}</td>
 <td class="num">${entry.weight}</td>
@@ -101,9 +121,44 @@ function moduleTable(model: ReportModel): string {
   return `<section id="module-scores" class="page">
 <h2>${esc(t('report.modules.title'))}</h2>
 <table>
-<tr><th>${esc(t('report.col.module'))}</th><th class="num">${esc(t('report.col.score'))}</th><th style="width:22%"></th><th>${esc(t('report.col.status'))}</th><th class="num">${esc(t('report.col.weight'))}</th><th class="num">${esc(t('severity.critical'))} / ${esc(t('severity.important'))} / ${esc(t('severity.improvement'))}</th><th>${esc(t('report.col.note'))}</th></tr>
+<tr><th>${esc(t('report.col.module'))}</th><th class="num">${esc(t('report.col.score'))}</th>${compared ? `<th class="num">${esc(t('report.compare.before'))}</th><th class="num">${esc(t('report.compare.change'))}</th>` : ''}<th style="width:22%"></th><th>${esc(t('report.col.status'))}</th><th class="num">${esc(t('report.col.weight'))}</th><th class="num">${esc(t('severity.critical'))} / ${esc(t('severity.important'))} / ${esc(t('severity.improvement'))}</th><th>${esc(t('report.col.note'))}</th></tr>
 ${rows.join('')}
 </table>
+</section>`;
+}
+
+function findingList(model: ReportModel, title: string, list: readonly FindingRef[]): string {
+  if (list.length === 0) return '';
+  const label = (name: string): string =>
+    model.modules.find((entry) => entry.module === name)?.label ?? name;
+  const items = list.map(
+    (f) => `<li>${esc(`${f.code}, ${model.t(`severity.${f.severity}`)}, ${label(f.module)}`)}</li>`,
+  );
+  return `<h3>${esc(title)}</h3><ul>${items.join('')}</ul>`;
+}
+
+/** What changed since the earlier audit. Findings of a module that was not fully measured are never called resolved. */
+function changes(model: ReportModel): string {
+  const { comparison, t } = model;
+  if (comparison === null) return '';
+  const { resolved, added, changed, unconfirmed, caveats } = comparison;
+  const none = resolved.length + added.length + changed.length + unconfirmed.length === 0;
+  const counts = changed.map(
+    (f) =>
+      `<li>${esc(fillText(t('report.compare.changedLine'), { code: f.code, before: f.before, count: f.count }))}</li>`,
+  );
+  const warnings =
+    caveats.length === 0
+      ? ''
+      : `<div class="notice">${esc(t('report.compare.caveats'))}<ul>${caveats.map((c) => `<li>${esc(t(`report.caveat.${c.code}`))}</li>`).join('')}</ul></div>`;
+  return `<section id="changes" class="page">
+<h2>${esc(fillText(t('report.compare.title'), { date: comparison.previous.date }))}</h2>
+${warnings}
+${none ? `<p>${esc(t('report.compare.none'))}</p>` : ''}
+${findingList(model, t('report.compare.resolved'), resolved)}
+${findingList(model, t('report.compare.added'), added)}
+${counts.length > 0 ? `<h3>${esc(t('report.compare.changed'))}</h3><ul>${counts.join('')}</ul>` : ''}
+${findingList(model, t('report.compare.unconfirmed'), unconfirmed)}
 </section>`;
 }
 
@@ -209,6 +264,7 @@ export function reportHtml(model: ReportModel): string {
     cover(model),
     summary(model),
     moduleTable(model),
+    changes(model),
     speed(model),
     findingsByModule(model),
     priorities(model),

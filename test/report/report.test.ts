@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AuditRun } from '../../src/audit/run.js';
+import type { Comparison } from '../../src/compare/types.js';
 import type { LabOutcome, LabPageResult } from '../../src/engines/measure.js';
 import type { FormFactor } from '../../src/engines/types.js';
 import type { Finding, ModuleResult, ModuleStatus, Severity } from '../../src/model/finding.js';
@@ -326,5 +327,118 @@ describe('writeReports', () => {
     expect(outcome.notice).toBe(
       'The report, card and social images could not be written: Chrome crashed',
     );
+  });
+});
+
+describe('comparison columns', () => {
+  const comparison = (overrides: Partial<Comparison> = {}): Comparison => ({
+    previous: { date: '2026-11-01', toolVersion: '1.2.3' },
+    total: { before: 70, now: 80, delta: 10 },
+    coverage: { before: 100, now: 100 },
+    modules: [
+      {
+        module: 'seo',
+        score: { before: 60, now: 75, delta: 15 },
+        statusBefore: 'measured',
+        statusNow: 'measured',
+      },
+      {
+        module: 'ssl',
+        score: { before: 100, now: 100, delta: 0 },
+        statusBefore: 'measured',
+        statusNow: 'measured',
+      },
+      {
+        module: 'a11y',
+        score: { before: 90, now: null, delta: null },
+        statusBefore: 'measured',
+        statusNow: 'not_measured',
+      },
+    ],
+    resolved: [{ module: 'seo', code: 'SEO-001', severity: 'critical', count: 2 }],
+    added: [{ module: 'ssl', code: 'SSL-009', severity: 'improvement', count: 1 }],
+    changed: [{ module: 'seo', code: 'SEO-004', severity: 'important', count: 1, before: 4 }],
+    unconfirmed: [{ module: 'a11y', code: 'A11Y-003', severity: 'important', count: 3 }],
+    speed: [],
+    caveats: [],
+    ...overrides,
+  });
+  const withComparison = (value: Comparison | undefined) =>
+    buildReportModel(makeRun(FULL, lab('mobile', 80, 3000)), makeSettings(), '1.2.3', NOW, value);
+
+  it('adds nothing without a comparison', () => {
+    const html = reportHtml(withComparison(undefined));
+    expect(html).not.toContain('Changes since');
+    expect(html).not.toContain('class="delta');
+    expect(cardHtml(withComparison(undefined))).not.toContain('since');
+  });
+
+  it('shows before and change in the module table and the changes section', () => {
+    const html = reportHtml(withComparison(comparison()));
+    expect(html).toContain('<th class="num">Before</th><th class="num">Change</th>');
+    expect(html).toContain('Changes since 2026-11-01');
+    expect(html).toContain('SEO-001, Critical');
+    expect(html).toContain('SSL-009, Improvement');
+    expect(html).toContain('SEO-004 from 4 to 1');
+    expect(html).toContain('Not confirmed, the module was not fully measured this time');
+  });
+
+  it('never shows a module that is not measured now as a drop to zero', () => {
+    const html = reportHtml(withComparison(comparison()));
+    const row = html.slice(html.indexOf('<strong>Accessibility</strong>'));
+    expect(row.slice(0, row.indexOf('</tr>'))).toContain(
+      '<td class="num">90</td><td class="num"></td>',
+    );
+    const resolved = html.slice(html.indexOf('>Resolved<'), html.indexOf('>New<'));
+    expect(resolved).not.toContain('A11Y-003');
+  });
+
+  it('puts the change on the card and tones it by direction', () => {
+    const html = cardHtml(withComparison(comparison()));
+    expect(html).toContain('+10 since 2026-11-01');
+    expect(html).toContain('delta delta-up">+15');
+    expect(html.match(/class="delta /g)).toHaveLength(1);
+  });
+
+  it('says the total is not comparable when it has no delta', () => {
+    const html = cardHtml(
+      withComparison(comparison({ total: { before: 70, now: null, delta: null } })),
+    );
+    expect(html).toContain('Total not comparable with 2026-11-01');
+  });
+
+  it('warns when the audits may not be comparable', () => {
+    const html = reportHtml(
+      withComparison(
+        comparison({
+          caveats: [
+            { code: 'engine', detail: 'x' },
+            { code: 'weights', detail: 'y' },
+          ],
+        }),
+      ),
+    );
+    expect(html).toContain('may not be directly comparable');
+    expect(html).toContain('The speed engine differs.');
+    expect(html).toContain('The module weights differ');
+  });
+
+  it('writes in Turkish with the English fallback for nothing missing', () => {
+    const html = reportHtml(
+      buildReportModel(
+        makeRun(FULL, lab('mobile', 80, 3000)),
+        makeSettings({ language: 'tr' }),
+        '1.2.3',
+        NOW,
+        comparison(),
+      ),
+    );
+    expect(html).toContain('2026-11-01 tarihinden bu yana değişenler');
+    expect(html).toContain('Çözülenler');
+  });
+
+  it('carries the comparison into the render jobs', () => {
+    const jobs = planJobs(makeRun(FULL), makeSettings(), '1.2.3', NOW, '/out', comparison());
+    expect(jobs.some((job) => job.html.includes('Changes since 2026-11-01'))).toBe(true);
   });
 });

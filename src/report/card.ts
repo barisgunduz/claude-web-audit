@@ -1,7 +1,7 @@
 import { healthRowsHtml, speedBarsHtml } from './blocks.js';
 import { gaugeSvg } from './components.js';
 import { esc, htmlDocument } from './html.js';
-import { fillText, type ReportModel } from './model.js';
+import { fillText, formatDelta, type ReportModel } from './model.js';
 import { stylesheet } from './theme.js';
 
 function figure(value: number, caption: string): string {
@@ -9,6 +9,18 @@ function figure(value: number, caption: string): string {
 }
 
 /** The one-screen summary, 1920 by 1080. */
+/** The total against the earlier audit. A total that cannot be compared says so and shows no number. */
+function compareLine(model: ReportModel): string {
+  if (model.comparison === null) return '';
+  const { delta } = model.comparison.total;
+  const params = { date: model.comparison.previous.date };
+  const text =
+    delta === null
+      ? fillText(model.t('card.compareNone'), params)
+      : fillText(model.t('card.compare'), { ...params, delta: formatDelta(delta) });
+  return `<div class="coverage">${esc(text)}</div>`;
+}
+
 export function cardHtml(model: ReportModel): string {
   const { t } = model;
   const totalText = model.total === null ? t('report.summary.notScored') : undefined;
@@ -25,7 +37,7 @@ export function cardHtml(model: ReportModel): string {
   <section id="card-score" class="panel hero">
     <h2>${esc(t('card.score'))}</h2>
     ${gaugeSvg(model.total, { size: 340, stroke: 34, ...(totalText !== undefined && { center: totalText }) })}
-    <div class="coverage">${esc(t('report.summary.coverage'))}: ${model.coverage}%</div>
+    <div class="coverage">${esc(t('report.summary.coverage'))}: ${model.coverage}%</div>${compareLine(model)}
   </section>
   <section id="card-health" class="panel">
     <h2>${esc(t('card.health'))}</h2>

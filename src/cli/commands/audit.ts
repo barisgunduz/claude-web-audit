@@ -1,26 +1,29 @@
 import { runAudit as runAuditPipeline } from '../../audit/run.js';
 import { auditFolder, buildSummary, writeAuditJson } from '../../audit/output.js';
+import { compareWithPrevious } from '../../compare/index.js';
 import { writeFixPlan } from '../../fixplan/index.js';
 import { writeReports } from '../../report/index.js';
 import { loadConfigFile } from '../../config/load.js';
 import { resolveSettings } from '../../config/resolve.js';
+import type { Settings } from '../../config/types.js';
 import { DEFAULTS } from '../params.js';
 import { EXIT_OK, type CommandContext } from './context.js';
 
-export async function runAudit({
-  parsed,
-  io,
-  version,
-  deps,
-  env,
-}: CommandContext): Promise<number> {
+export async function runAudit(context: CommandContext): Promise<number> {
+  const { parsed } = context;
   const explicitConfig = parsed.options.config;
   const config = await loadConfigFile(
     explicitConfig ?? DEFAULTS.config,
     explicitConfig !== undefined,
   );
-  const settings = resolveSettings(config, parsed.options, parsed.args[0]);
+  return executeAudit(context, resolveSettings(config, parsed.options, parsed.args[0]));
+}
 
+/** Runs the audit with settings that are already resolved, and writes every output. */
+export async function executeAudit(
+  { parsed, io, version, deps, env }: CommandContext,
+  settings: Settings,
+): Promise<number> {
   // Ctrl+C stops the crawl, and the findings so far are still written.
   const controller = new AbortController();
   const onInterrupt = (): void => {
@@ -46,7 +49,9 @@ export async function runAudit({
     });
     const now = deps.now?.() ?? new Date();
     const cwd = deps.cwd ?? process.cwd();
-    const files = [await writeAuditJson(run, settings, version, cwd, now)];
+    const { comparison, notice } = await compareWithPrevious(run, settings, version, cwd, now);
+    if (notice) io.stderr(`${notice}\n`);
+    const files = [await writeAuditJson(run, settings, version, cwd, now, comparison)];
     if (settings.outputs.fixPlan) {
       files.push(await writeFixPlan(run, version, auditFolder(run, settings, cwd, now)));
     }
@@ -56,10 +61,11 @@ export async function runAudit({
       ...(deps.renderer && { renderer: deps.renderer }),
       env,
       signal: controller.signal,
+      ...(comparison && { comparison }),
     });
     files.push(...reports.files);
     if (reports.notice) io.stderr(`${reports.notice}\n`);
-    io.stdout(`${buildSummary(run, files).join('\n')}\n`);
+    io.stdout(`${buildSummary(run, files, comparison).join('\n')}\n`);
     return EXIT_OK;
   } finally {
     process.off('SIGINT', onInterrupt);

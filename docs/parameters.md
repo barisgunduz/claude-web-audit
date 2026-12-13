@@ -71,7 +71,7 @@ The audit writes `audits/<domain>/<date>/audit.json` (schema version `1`) and `F
 | `/cwa fix [audit]` | Makes Claude work through `FIX_PLAN.md` |
 | `/cwa verify <task-id>` | Re-measures the acceptance criteria of one task |
 | `/cwa recheck` | Re-runs the audit with the same settings and automatically compares it with the previous audit (same as running the audit with `--compare last`) |
-| `/cwa compare <a> <b>` | Compares two stored audits |
+| `/cwa compare <a> <b>` | Compares two stored audits (folders or `audit.json` files) and prints the result |
 | `/cwa list` | Lists stored audits for a domain |
 
 ## Config file

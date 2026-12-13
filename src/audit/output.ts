@@ -9,6 +9,8 @@ import { countBySeverity } from '../scoring/module-score.js';
 import { sortFindings } from '../scoring/index.js';
 import type { ModuleScore } from '../scoring/types.js';
 import { describeMethod } from '../engines/measure.js';
+import type { Comparison } from '../compare/types.js';
+import { describeChange } from '../compare/format.js';
 import type { AuditRun } from './run.js';
 
 export const SCHEMA_VERSION = '1';
@@ -92,6 +94,7 @@ export function buildAuditJson(
   run: AuditRun,
   settings: Settings,
   version: string,
+  comparison?: Comparison,
 ): Record<string, unknown> {
   const translate = createTranslator('en');
   const message = (finding: Finding): string => renderFinding(finding, translate);
@@ -100,15 +103,27 @@ export function buildAuditJson(
     tool: { name: 'claude-web-audit', version },
     domain: run.crawl.host.canonicalHost,
     settings: {
+      domain: settings.domain,
       pages: settings.pages,
       delay: settings.delay,
       concurrency: settings.concurrency,
       modules: settings.modules,
+      engine: settings.engine,
+      strategy: settings.strategy,
+      runs: settings.runs,
+      speedPages: settings.speedPages,
+      a11yPages: settings.a11yPages,
+      thinContentWords: settings.thinContentWords,
+      language: settings.language,
+      preparedBy: settings.preparedBy,
+      dkimSelectors: settings.dkimSelectors,
+      outputs: settings.outputs,
     },
     method: buildMethod(run),
     crawl: summarizeCrawl(run.crawl),
     scores: run.scores,
     modules: run.modules.map((result) => describeModule(result, message)),
+    ...(comparison && { comparison }),
   };
 }
 
@@ -132,13 +147,14 @@ export async function writeAuditJson(
   version: string,
   cwd: string,
   date: Date,
+  comparison?: Comparison,
 ): Promise<string> {
   const folder = auditFolder(run, settings, cwd, date);
   await mkdir(folder, { recursive: true });
   const file = join(folder, 'audit.json');
   await writeFile(
     file,
-    `${JSON.stringify(buildAuditJson(run, settings, version), null, 2)}\n`,
+    `${JSON.stringify(buildAuditJson(run, settings, version, comparison), null, 2)}\n`,
     'utf8',
   );
   return file;
@@ -162,7 +178,11 @@ function describeScore(entry: ModuleScore): string {
 }
 
 /** Terminal summary, at most 10 lines. */
-export function buildSummary(run: AuditRun, files: readonly string[]): string[] {
+export function buildSummary(
+  run: AuditRun,
+  files: readonly string[],
+  comparison?: Comparison,
+): string[] {
   const translate = createTranslator('en');
   const { scores } = run;
   const all = sortFindings(
@@ -173,10 +193,13 @@ export function buildSummary(run: AuditRun, files: readonly string[]): string[] 
   const seconds = (run.crawl.durationMs / 1000).toFixed(1);
   const total =
     scores.total === null ? 'not scored' : `${scores.total} of 100, coverage ${scores.coverage}%`;
+  const change = comparison
+    ? ` (${describeChange(comparison.total)} since ${comparison.previous.date})`
+    : '';
 
   return [
     `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${run.crawl.limits.pagesCapReached ? ' (page limit reached)' : ''}`,
-    `Total score: ${total}. Findings: ${counts.critical} critical, ${counts.important} important, ${counts.improvement} improvement`,
+    `Total score: ${total}${change}. Findings: ${counts.critical} critical, ${counts.important} important, ${counts.improvement} improvement`,
     `Modules: ${scores.modules.map(describeScore).join(', ')}`,
     ...engineLine(run),
     ...all
