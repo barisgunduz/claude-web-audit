@@ -99,7 +99,7 @@ How the scores are built: [docs/scoring.md](docs/scoring.md).
 
 ## Languages
 
-English is the default. Other languages live in language files, and translated READMEs live in [translations/](translations/). Turkish comes first.
+English is the default. Other languages live in language files, and translated READMEs live in [translations/](translations/). Turkish is complete: the report, the card and the social images (`--lang tr`), and the documents in [translations/tr](translations/tr/README.md).
 
 ## Responsible use
 
