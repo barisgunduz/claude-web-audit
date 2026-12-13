@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-13)
 
 - Add the project skeleton, tooling and documentation structure.
 - Add argument parsing and validation for every parameter in SCOPE.md.
@@ -34,3 +34,4 @@
 - Add `docs/validation.md`, the record of the local validation on a clean clone and an installed package, with the checklist for trying the skill by hand.
 - Fix the plural of 83 English finding messages that start with a count, so that "1 pages have no meta description" reads "1 page has no meta description". A message can now hold `{count|one|other}`, and a test requires it for every message that starts with a count. The demo files in `docs/examples` keep the old wording because they are output of the tool as it was.
 - Translate the fixed "why this module was not fully measured" sentences in the report (16 sentences in `src/i18n`, applied in the report model). `audit.json` keeps the English reason. Variable text such as an engine error stays English, and a test checks that each sentence still exists in the source code.
+- Prepare the first release: version 0.1.0, `private` removed, a `files` list so that the package holds only `dist`, the fonts, the skill and the documents (397 kB instead of 1.8 MB), `prepublishOnly`, `CODE_OF_CONDUCT.md`, the install steps in the README, and `npm audit fix` for `cross-spawn` (critical, Windows only) and `minimatch`. The four moderate `css-what` advisories stay and are explained in `SECURITY.md`.
