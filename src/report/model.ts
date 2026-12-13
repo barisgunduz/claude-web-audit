@@ -68,6 +68,8 @@ export interface ReportModel {
   pagesCrawled: number;
   durationSeconds: string;
   pageLimitReached: boolean;
+  /** True when the crawl was stopped before it finished, for example with Ctrl+C. */
+  crawlStopped: boolean;
   speed: {
     measured: boolean;
     reason: string | undefined;
@@ -166,6 +168,7 @@ export function buildReportModel(
     pagesCrawled: run.crawl.pages.length,
     durationSeconds: (run.crawl.durationMs / 1000).toFixed(1),
     pageLimitReached: run.crawl.limits.pagesCapReached,
+    crawlStopped: run.crawl.limits.stopped,
     speed: {
       measured: rows.length > 0 && speedEntry?.score !== null && speedEntry !== undefined,
       reason: speedEntry?.reason ?? run.lab?.reason ?? undefined,

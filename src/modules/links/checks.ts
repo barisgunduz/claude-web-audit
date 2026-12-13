@@ -179,8 +179,9 @@ const orphans: Check = {
   module: 'links',
   codes: ['LINK-009'],
   run({ crawl }) {
-    if (crawl.limits.pagesCapReached) {
-      return outcome([], undefined, 'The page limit was reached, so inbound links are incomplete');
+    if (crawl.limits.pagesCapReached || crawl.limits.stopped) {
+      const cause = crawl.limits.stopped ? 'The crawl was stopped' : 'The page limit was reached';
+      return outcome([], undefined, `${cause}, so inbound links are incomplete`);
     }
     const inSitemap = new Set(
       crawl.sitemaps.urls.map((entry) => toCanonicalOrigin(entry.loc, crawl.host.canonicalOrigin)),

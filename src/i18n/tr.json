@@ -218,6 +218,7 @@
   "report.method.title": "Yöntem ve sınırlar",
   "report.method.crawl": "{pages} sayfa {seconds} saniyede tarandı.",
   "report.method.pageLimit": "Sayfa sınırına ulaşıldı, bu yüzden bazı sayfalar denetlenmedi.",
+  "report.method.stopped": "Tarama bitmeden durduruldu, bu yüzden bazı sayfalar denetlenmedi.",
   "report.method.speed": "Hız: {statement}",
   "report.method.axe": "Erişilebilirlik: axe-core {version}.",
   "report.method.scoring": "Her modül 100 puanla başlar, her kritik bulgu için 25, önemli için 10, iyileştirme için 3 puan kaybeder. Bir bulgu kaç URL listelese de bir kez sayılır. Hız, Lighthouse performans puanını kullanır, mobil yüzde 60 ve masaüstü yüzde 40. Toplam, ölçülen modüllerin ağırlıklı ortalamasıdır.",

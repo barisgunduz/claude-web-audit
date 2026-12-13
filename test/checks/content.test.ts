@@ -212,4 +212,19 @@ describe('content.link-distribution', () => {
     });
     expect((await check('link-distribution').run(makeContext(crawl))).notMeasured).toBeDefined();
   });
+
+  it('says not measured when the crawl was stopped before it finished', async () => {
+    const crawl = makeCrawl({
+      pages,
+      limits: {
+        pagesCap: 100,
+        pagesCapReached: false,
+        externalCap: 200,
+        externalCapReached: false,
+        stopped: true,
+      },
+    });
+    const result = await check('link-distribution').run(makeContext(crawl));
+    expect(result.notMeasured).toContain('The crawl was stopped');
+  });
 });

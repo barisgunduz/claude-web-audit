@@ -218,6 +218,7 @@
   "report.method.title": "Method and limits",
   "report.method.crawl": "{pages} pages were crawled in {seconds} seconds.",
   "report.method.pageLimit": "The page limit was reached, so some pages were not checked.",
+  "report.method.stopped": "The crawl was stopped before it finished, so some pages were not checked.",
   "report.method.speed": "Speed: {statement}",
   "report.method.axe": "Accessibility: axe-core {version}.",
   "report.method.scoring": "Each module starts at 100 and loses 25 points per critical, 10 per important and 3 per improvement finding. A finding counts once however many URLs it lists. Speed uses the Lighthouse performance score, mobile 60 percent and desktop 40 percent. The total is the weighted average of the modules that were measured.",

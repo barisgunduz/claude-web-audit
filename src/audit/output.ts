@@ -159,6 +159,12 @@ export async function ensureOutputFolder(out: string, cwd: string): Promise<void
   }
 }
 
+/** A short note for the summary when the crawl did not see the whole site. */
+function crawlNote(run: AuditRun): string {
+  if (run.crawl.limits.stopped) return ' (stopped before it finished)';
+  return run.crawl.limits.pagesCapReached ? ' (page limit reached)' : '';
+}
+
 /** The folder of one audit: out/domain/date. */
 export function auditFolder(run: AuditRun, settings: Settings, cwd: string, date: Date): string {
   return join(
@@ -225,7 +231,7 @@ export function buildSummary(
     : '';
 
   return [
-    `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${run.crawl.limits.pagesCapReached ? ' (page limit reached)' : ''}`,
+    `Audit of ${run.crawl.host.canonicalHost}: ${run.crawl.pages.length} pages crawled in ${seconds}s${crawlNote(run)}`,
     `Total score: ${total}${change}. Findings: ${counts.critical} critical, ${counts.important} important, ${counts.improvement} improvement`,
     `Modules: ${scores.modules.map(describeScore).join(', ')}`,
     ...engineLine(run),

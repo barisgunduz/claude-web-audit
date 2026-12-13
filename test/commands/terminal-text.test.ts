@@ -33,3 +33,30 @@ describe('text from the audited site in the terminal summary', () => {
     expect(text).not.toContain('\u0007');
   });
 });
+
+describe('the crawl note in the terminal summary', () => {
+  const base = makeCrawl();
+  const summaryFor = (limits: Partial<typeof base.limits>): string => {
+    const modules: ModuleResult[] = [];
+    const run: AuditRun = {
+      crawl: makeCrawl({ limits: { ...base.limits, ...limits } }),
+      modules,
+      scores: scoreAudit(modules, undefined, makeSettings().weights),
+    };
+    return buildSummary(run, [])[0] ?? '';
+  };
+
+  it('says nothing when the whole site was crawled', () => {
+    expect(summaryFor({})).not.toMatch(/stopped|page limit/);
+  });
+
+  it('says the page limit was reached', () => {
+    expect(summaryFor({ pagesCapReached: true })).toContain('(page limit reached)');
+  });
+
+  it('says the crawl was stopped, and that wins over the page limit', () => {
+    const line = summaryFor({ stopped: true, pagesCapReached: true });
+    expect(line).toContain('(stopped before it finished)');
+    expect(line).not.toContain('page limit');
+  });
+});
