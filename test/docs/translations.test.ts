@@ -12,7 +12,7 @@ describe('the Turkish documents', () => {
 
   it.each(documents)('%s has no dashes, semicolons or hashtags', (name) => {
     const text = readFileSync(join(FOLDER, name), 'utf8');
-    expect(text).not.toMatch(/[–—;]/);
+    expect(text).not.toMatch(/[\u2013\u2014;]/);
     expect(text).not.toMatch(/(^|\s)#[a-zçğıöşü]\w*/);
   });
 
