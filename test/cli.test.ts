@@ -76,19 +76,15 @@ describe('run', () => {
     expect(output.out().trim()).toBe(manifest.version);
   });
 
-  it.each([
-    [['init']],
-    [['fix']],
-    [['verify', 'T-014']],
-    [['recheck']],
-    [['compare', 'a', 'b']],
-    [['list']],
-  ])('exits 2 with the not implemented message for %j', async (argv) => {
-    const output = capture();
-    expect(await run(argv, output.io, NO_ENV, deps())).toBe(2);
-    expect(output.err()).toBe(`${NOT_IMPLEMENTED_MESSAGE}\n`);
-    expect(site.requests).toEqual([]);
-  });
+  it.each([[['init']], [['fix']], [['verify', 'T-014']], [['list']]])(
+    'exits 2 with the not implemented message for %j',
+    async (argv) => {
+      const output = capture();
+      expect(await run(argv, output.io, NO_ENV, deps())).toBe(2);
+      expect(output.err()).toBe(`${NOT_IMPLEMENTED_MESSAGE}\n`);
+      expect(site.requests).toEqual([]);
+    },
+  );
 
   it('exits 1 on invalid input before it touches the network', async () => {
     const output = capture();

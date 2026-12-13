@@ -1,4 +1,5 @@
 import type { AuditDeps } from '../audit/deps.js';
+import { StoredAuditError } from '../compare/index.js';
 import { CrawlError } from '../crawler/hosts.js';
 import { InputError } from '../crawler/url.js';
 import { ConfigError } from '../config/validate.js';
@@ -60,7 +61,8 @@ export async function run(
       error instanceof UsageError ||
       error instanceof ConfigError ||
       error instanceof CrawlError ||
-      error instanceof InputError
+      error instanceof InputError ||
+      error instanceof StoredAuditError
     ) {
       safeIo.stderr(`Error: ${error.message}\nRun "cwa --help" for usage.\n`);
       return EXIT_USAGE;
