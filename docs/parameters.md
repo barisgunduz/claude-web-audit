@@ -66,13 +66,15 @@ The audit writes `audits/<domain>/<date>/audit.json` (schema version `1`) and `F
 
 | Subcommand | What it does |
 | --- | --- |
-| `/cwa init` | Creates the config file by asking for domain, prepared-by name, language and page limit |
+| `/cwa init` | Creates the config file by asking for domain, prepared-by name, language and page limit. It asks before it replaces an existing file, and it writes nothing when an answer is not valid. `--config` chooses the file name. |
 | `/cwa doctor` | Checks the environment (Chrome, Lighthouse, API key present, network) and names what is missing |
-| `/cwa fix [audit]` | Makes Claude work through `FIX_PLAN.md` |
-| `/cwa verify <task-id>` | Re-measures the acceptance criteria of one task |
+| `/cwa fix [audit]` | Names the newest `FIX_PLAN.md` (or the one of a date or a folder), counts its tasks and prints the instruction for Claude. The [skill](skill.md) does the work. |
+| `/cwa verify <task-id>` | Measures the module of one task again, with the settings of the newest audit, and says whether its finding is gone. Nothing is written. Exit code 0 passed, 3 still there, 4 not verifiable. |
 | `/cwa recheck` | Re-runs the audit with the same settings and automatically compares it with the previous audit (same as running the audit with `--compare last`) |
 | `/cwa compare <a> <b>` | Compares two stored audits (folders or `audit.json` files) and prints the result |
-| `/cwa list` | Lists stored audits for a domain |
+| `/cwa list [domain]` | Lists the stored audits of a domain, newest first, with the total score, the coverage and the page count |
+
+The domain of `list`, `verify`, `fix` and `recheck` is the argument, then `domain` in the config file, then the only domain that has stored audits under `--out`. See [skill.md](skill.md) for the exit codes.
 
 ## Config file
 

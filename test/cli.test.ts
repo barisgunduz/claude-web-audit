@@ -3,7 +3,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AuditDeps } from '../src/audit/deps.js';
-import { NOT_IMPLEMENTED_MESSAGE } from '../src/cli/commands/context.js';
 import type { Io } from '../src/cli/io.js';
 import { COMMANDS, PARAMS } from '../src/cli/params.js';
 import { run } from '../src/cli/run.js';
@@ -75,16 +74,6 @@ describe('run', () => {
     expect(await run(['--version'], output.io, NO_ENV, deps())).toBe(0);
     expect(output.out().trim()).toBe(manifest.version);
   });
-
-  it.each([[['init']], [['fix']], [['verify', 'T-014']], [['list']]])(
-    'exits 2 with the not implemented message for %j',
-    async (argv) => {
-      const output = capture();
-      expect(await run(argv, output.io, NO_ENV, deps())).toBe(2);
-      expect(output.err()).toBe(`${NOT_IMPLEMENTED_MESSAGE}\n`);
-      expect(site.requests).toEqual([]);
-    },
-  );
 
   it('exits 1 on invalid input before it touches the network', async () => {
     const output = capture();

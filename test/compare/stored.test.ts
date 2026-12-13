@@ -124,6 +124,39 @@ describe('parseStoredAudit', () => {
     expect(() => parseStoredAudit(text)).toThrow(message);
   });
 
+  it.each([
+    ['a domain', { domain: 'example.test\u001b[2J' }],
+    ['a tool version', { tool: { name: 'x', version: '1.0\u001b]0;pwned\u0007' } }],
+  ])('refuses %s with control characters, because it is printed', (_name, change) => {
+    expect(() => parseStoredAudit(JSON.stringify(audit(change)))).toThrow(StoredAuditError);
+  });
+
+  it('drops engine names and task codes that are not plain labels', () => {
+    const scores = {
+      ...(audit().scores as object),
+      speedEngine: { engines: ['lighthouse', 'psi\u001b[31m'], lighthouseVersions: ['13.6.0\n'] },
+    };
+    const fixTasks = [{ id: 'T-001', code: 'SEO-001\u001b[0m', module: 'seo', priority: 'P0' }];
+    const stored = parse(audit({ scores, fixTasks }));
+    expect(stored.engines).toEqual(['lighthouse']);
+    expect(stored.lighthouseVersions).toEqual([]);
+    expect(stored.fixTasks).toEqual([]);
+  });
+
+  it('reads the task list and drops entries that are not valid', () => {
+    const fixTasks = [
+      { id: 'T-001', code: 'SEO-001', module: 'seo', priority: 'P0' },
+      { id: 'task one', code: 'SEO-002', module: 'seo', priority: 'P1' },
+      { id: 'T-003', code: 'SEO-003', module: 'nope', priority: 'P1' },
+      { id: 'T-004', code: 7, module: 'seo', priority: 'P1' },
+      'T-005',
+    ];
+    expect(parse(audit({ fixTasks })).fixTasks).toEqual([
+      { id: 'T-001', code: 'SEO-001', module: 'seo', priority: 'P0' },
+    ]);
+    expect(parse(audit()).fixTasks).toEqual([]);
+  });
+
   it('refuses a file over the size limit before it parses it', () => {
     expect(() => parseStoredAudit(' '.repeat(MAX_AUDIT_BYTES + 1))).toThrow('too large');
   });

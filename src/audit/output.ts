@@ -8,6 +8,8 @@ import type { Finding, ModuleResult } from '../model/finding.js';
 import { countBySeverity } from '../scoring/module-score.js';
 import { sortFindings } from '../scoring/index.js';
 import type { ModuleScore } from '../scoring/types.js';
+import { buildFixTasks } from '../fixplan/build.js';
+import { cleanValue } from '../fixplan/sanitize.js';
 import { describeMethod } from '../engines/measure.js';
 import type { Comparison } from '../compare/types.js';
 import { describeChange } from '../compare/format.js';
@@ -123,6 +125,12 @@ export function buildAuditJson(
     crawl: summarizeCrawl(run.crawl),
     scores: run.scores,
     modules: run.modules.map((result) => describeModule(result, message)),
+    fixTasks: buildFixTasks(run.modules, run.scores.weights).map((task) => ({
+      id: task.id,
+      code: task.code,
+      module: task.module,
+      priority: task.priority,
+    })),
     ...(comparison && { comparison }),
   };
 }
@@ -205,7 +213,8 @@ export function buildSummary(
     ...all
       .slice(0, 5)
       .map(
-        (finding) => `  ${finding.code} ${finding.severity}: ${renderFinding(finding, translate)}`,
+        (finding) =>
+          `  ${finding.code} ${finding.severity}: ${cleanValue(renderFinding(finding, translate))}`,
       ),
     `Output: ${files.join(', ')}`,
   ];

@@ -38,4 +38,4 @@ The chat summary is at most 10 lines: the total score with its coverage, the mod
 
 ## 8. Fix and verify
 
-Claude works through `FIX_PLAN.md` from top to bottom. After each task, `/cwa verify <task-id>` re-measures the acceptance criteria. When every task is done, `/cwa recheck` runs the audit again and compares it with the previous one.
+Claude works through `FIX_PLAN.md` from top to bottom. After each task, `/cwa verify <task-id>` measures the module of that task again and checks that its finding is gone. A module that could not be measured fully is never a pass. When every task is done, `/cwa recheck` runs the audit again and compares it with the previous one.
