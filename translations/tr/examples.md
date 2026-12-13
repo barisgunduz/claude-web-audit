@@ -22,6 +22,6 @@ Raporun modül tablosu aşağıda. Ölçülemeyen bir modül boş çubukla ve ne
 ## Türkçe raporda İngilizce kalanlar
 
 - Bulgu mesajları, başlıklar, durumlar ve tablo sütunları Türkçedir.
-- Kanıt satırlarındaki Lighthouse açıklamaları ile bir modülün "neden ölçülemedi" notları İngilizce kalır. Bunlar araçtan ve motordan gelen metinlerdir ve ayrı bir çeviri işi gerektirir.
+- Kanıt satırlarındaki Lighthouse açıklamaları İngilizce kalır, çünkü motordan gelir. Modül tablosundaki "neden tam ölçülemedi" notlarından sabit cümleler Türkçeye çevrilir. Bir motor hatası ya da DNS mesajı gibi değişken metinler olduğu gibi kalır.
 - `FIX_PLAN.md` ve `audit.json` her zaman İngilizcedir.
 - Denetlenen siteden gelen metinler çevrilmez.

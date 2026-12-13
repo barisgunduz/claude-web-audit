@@ -259,5 +259,21 @@
   "report.caveat.strategy": "Hız stratejisi farklı.",
   "report.caveat.speedPages": "Hız için ölçülen sayfa sayısı farklı.",
   "card.compare": "{date} tarihinden bu yana {delta}",
-  "card.compareNone": "Toplam, {date} ile karşılaştırılamaz"
+  "card.compareNone": "Toplam, {date} ile karşılaştırılamaz",
+  "reason.noHtmlPagesTest": "Test edilecek taranmış HTML sayfası yok.",
+  "reason.noHtmlPagesCheck": "Kontrol edilecek taranmış HTML sayfası yok.",
+  "reason.homePageUnreadable": "Ana sayfa okunamadı",
+  "reason.dkimNoSelectors": "DKIM ölçülmedi çünkü seçici verilmemiş (yapılandırma dosyasında email.dkimSelectors)",
+  "reason.noHtmlPagesCrawled": "Hiç HTML sayfası taranmadı",
+  "reason.notFoundTestFailed": "404 test isteği başarısız oldu",
+  "reason.lighthouseNotRun": "Lighthouse ölçümleri çalıştırılmadı.",
+  "reason.noStaticAsset": "Hiçbir statik dosya alınamadı.",
+  "reason.noHttps": "Site HTTPS ile sunulmuyor, bu yüzden kontrol edilecek sertifika yok",
+  "reason.inboundPageLimit": "Sayfa sınırına ulaşıldı, bu yüzden gelen bağlantılar eksik",
+  "reason.inboundStopped": "Tarama durduruldu, bu yüzden gelen bağlantılar eksik",
+  "reason.noChromeAxe": "Chrome bulunamadı, bu yüzden axe-core çalışamadı. Nelerin eksik olduğunu görmek için \"cwa doctor\" komutunu çalıştırın.",
+  "reason.dnsFailed": "DNS sorgusu başarısız oldu",
+  "reason.noPagesToMeasure": "Ölçülecek sayfa yok.",
+  "reason.noChromeLab": "Kullanılabilir bir Chrome bulunamadı. Nelerin eksik olduğunu görmek için \"cwa doctor\" komutunu çalıştırın.",
+  "reason.noChromeNoKey": "PSI_API_KEY ayarlı değil ve kullanılabilir bir Chrome bulunamadı. Nelerin eksik olduğunu görmek için \"cwa doctor\" komutunu çalıştırın."
 }
