@@ -18,7 +18,7 @@ Roadmap:
 4. PageSpeed integration with local Lighthouse fallback (done)
 5. Scoring and findings model (done)
 6. FIX_PLAN.md generator and Claude instructions (done, in review)
-7. PDF report template, card and social slides (themeable)
+7. PDF report template, card and social slides (themeable) (done, in review)
 8. Re-audit and compare mode
 9. Commands, skill and hub layer
 10. Demo report and screenshots
@@ -50,7 +50,7 @@ Other commands: `/cwa init`, `/cwa doctor`, `/cwa fix`, `/cwa verify <task-id>`,
 
 Each audit writes to `audits/<domain>/<date>/`:
 
-- `report.pdf`, the full report
+- `report.pdf`, the full report (see [docs/report.md](docs/report.md))
 - `summary-card.png` and `summary-card.pdf`, a one-screen summary
 - `social-1.png` to `social-3.png`, only with `--social`
 - `audit.json`, the machine-readable result, with the module scores, the total and the coverage
@@ -90,6 +90,7 @@ Audit your own sites and sites you have permission to audit. The crawler obeys r
 - [docs/parameters.md](docs/parameters.md)
 - [docs/modules.md](docs/modules.md)
 - [docs/fix-plan.md](docs/fix-plan.md)
+- [docs/report.md](docs/report.md)
 - [docs/speed-and-engines.md](docs/speed-and-engines.md)
 - [docs/checks.md](docs/checks.md)
 - [docs/architecture.md](docs/architecture.md)

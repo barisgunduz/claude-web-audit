@@ -1,6 +1,6 @@
 # How it works
 
-This page describes the pipeline from a domain name to the output files. The crawler, all nine modules, scoring, `audit.json` and `FIX_PLAN.md` work today. The report, the card and the social images come in later steps.
+This page describes the pipeline from a domain name to the output files. The crawler, all nine modules, scoring, `audit.json`, `FIX_PLAN.md`, the PDF report, the card and the social images work today. Compare mode comes in a later step.
 
 ## 1. Normalize the domain
 
@@ -30,7 +30,7 @@ Every finding has a code (its id), a module, a severity (critical, important or 
 
 ## 6. Write outputs
 
-All outputs come from one file, `audit.json`. The PDF report, the summary card and the social images read from it, so they cannot disagree with each other. `FIX_PLAN.md` is built from the same findings.
+All outputs come from one file, `audit.json`. The PDF report, the summary card and the social images (see [report.md](report.md)) read from it, so they cannot disagree with each other. `FIX_PLAN.md` is built from the same findings.
 
 ## 7. Print a summary
 

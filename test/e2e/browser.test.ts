@@ -8,6 +8,12 @@ import { findChrome, launchChrome } from '../../src/engines/chrome.js';
 import { LocalLighthouseEngine } from '../../src/engines/lighthouse.js';
 import { measureLab } from '../../src/engines/measure.js';
 import { createAxeRunner } from '../../src/modules/a11y/axe-runner.js';
+import { planJobs } from '../../src/report/index.js';
+import { createChromeRenderer } from '../../src/report/render.js';
+import { scoreAudit } from '../../src/scoring/index.js';
+import { makeCrawl, makeSettings, NOW } from '../support/builders.js';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 
 /**
  * These tests start a real Chrome and run Lighthouse and axe-core against a local page.
@@ -223,6 +229,64 @@ describe.skipIf(!enabled)('browser tests (CWA_E2E=1)', () => {
     expect(run.pages[0]?.error).toContain('ERR_BLOCKED_BY_CLIENT');
     expect(hits).toEqual([]);
   }, 120_000);
+
+  it('writes the report, the card and the social images with the right sizes', async () => {
+    const settings = makeSettings({
+      preparedBy: 'Test <Author>',
+      outputs: { card: true, social: true, pdf: true, fixPlan: true },
+    });
+    const modules = [
+      {
+        module: 'seo' as const,
+        status: 'measured' as const,
+        facts: {},
+        findings: [
+          {
+            code: 'SEO-004',
+            module: 'seo' as const,
+            severity: 'important' as const,
+            evidence: ['https://example.test/<b>x</b>'],
+            data: { count: 1 },
+          },
+        ],
+      },
+      {
+        module: 'a11y' as const,
+        status: 'not_measured' as const,
+        facts: {},
+        findings: [],
+        reason: 'No Chrome.',
+      },
+    ];
+    const run = {
+      crawl: makeCrawl(),
+      modules,
+      scores: scoreAudit(modules, undefined, settings.weights),
+    };
+    const folder = await mkdtemp(join(tmpdir(), 'cwa-render-'));
+    try {
+      const before = await chromeProfiles();
+      const jobs = planJobs(run, settings, '1.0.0', NOW, folder);
+      await createChromeRenderer({ chromePath })(jobs);
+      const pdf = await readFile(join(folder, 'report.pdf'));
+      expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+      const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length;
+      expect(pages).toBeGreaterThanOrEqual(6);
+      const card = await readFile(join(folder, 'summary-card.pdf'));
+      expect((card.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length).toBe(1);
+      const size = async (name: string): Promise<[number, number]> => {
+        const png = await readFile(join(folder, name));
+        expect(png.subarray(1, 4).toString()).toBe('PNG');
+        return [png.readUInt32BE(16), png.readUInt32BE(20)];
+      };
+      expect(await size('summary-card.png')).toEqual([1920, 1080]);
+      for (const name of ['social-1.png', 'social-2.png', 'social-3.png'])
+        expect(await size(name)).toEqual([1080, 1350]);
+      expect(await chromeProfiles()).toEqual(before);
+    } finally {
+      await rm(folder, { recursive: true, force: true });
+    }
+  }, 180_000);
 
   it('closes Chrome when the signal is aborted', async () => {
     const controller = new AbortController();
