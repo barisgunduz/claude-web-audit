@@ -13,11 +13,11 @@ src/
   model/        shared types: findings, module results, crawl result, checks
   checks/       helpers that several modules share (finding factory, JSON-LD reading)
   modules/      one folder per module, a registry and the runner
-  scoring/      scores (placeholder, step 5)
+  scoring/      module scores, total and coverage
   fixplan/      FIX_PLAN.md generator (tasks.json holds the text for each finding code)
-  report/       PDF, card and social output (placeholder, step 7)
+  report/       view model, HTML pages and the Chrome renderer for the PDF report, card and social images
   i18n/         language files, the loader and the finding message renderer
-templates/      report, card and social templates (later)
+assets/         the Inter font files (SIL Open Font License)
 test/           unit and integration tests, with a local test server and fake DNS and TLS
 docs/           documentation
 translations/   translated READMEs and guides

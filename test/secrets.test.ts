@@ -210,6 +210,8 @@ describe('PSI_API_KEY never leaves the request', () => {
     const result = await audit(() => reply(500, '{}'), {
       engines: { local },
       chrome: { path: '/chrome', source: 'installed' },
+      // The report and card are not under test here, and no test may start a browser.
+      renderer: () => Promise.resolve(),
     });
     expect(result.code).toBe(0);
     expect(result.out).toMatch(/\d+ fell back from PSI to local Lighthouse/);

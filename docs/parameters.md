@@ -33,7 +33,7 @@ cwa list [domain]
 | `--card` | on | Write the one-screen summary card |
 | `--no-card` | off | Do not write the summary card |
 | `--social` | off | Write three 4:5 social images |
-| `--no-pdf` | off | Write only `audit.json` and `FIX_PLAN.md` |
+| `--no-pdf` | off | Do not write `report.pdf` |
 | `--no-fix-plan` | off | Do not write `FIX_PLAN.md` |
 | `--out <dir>` | `./audits` | Output folder |
 | `--config <file>` | `cwa.config.json` | Config file. A missing default file is ignored, a missing file given with this flag is an error. |
