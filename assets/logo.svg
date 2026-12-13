@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">claude-web-audit</title>
+  <rect width="512" height="512" rx="112" fill="#1c2128"/>
+  <circle cx="226" cy="222" r="132" fill="#232a33" stroke="#f6f5f2" stroke-width="30"/>
+  <rect x="150" y="226" width="34" height="62" rx="9" fill="#e4501e"/>
+  <rect x="209" y="190" width="34" height="98" rx="9" fill="#b9770e"/>
+  <rect x="268" y="150" width="34" height="138" rx="9" fill="#2e7d5b"/>
+  <line x1="326" y1="322" x2="410" y2="406" stroke="#e4501e" stroke-width="46" stroke-linecap="round"/>
+</svg>

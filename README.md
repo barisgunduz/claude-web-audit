@@ -1,4 +1,8 @@
-# claude-web-audit
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barisgunduz/claude-web-audit/main/assets/logo.png" alt="claude-web-audit logo: a magnifying glass over three score bars" width="128" height="128">
+</p>
+
+<h1 align="center">claude-web-audit</h1>
 
 Open-source website audit for Claude Code. Crawls a site, scores SEO, speed, SSL, links, accessibility and AI visibility, then writes a report and an ordered fix plan Claude can follow.
 
@@ -8,7 +12,7 @@ claude-web-audit audits a website end to end. It crawls the site, runs nine modu
 
 ## Status
 
-Under construction. The crawler and all nine modules work, including speed (PageSpeed Insights or local Lighthouse) and accessibility (axe-core). They write `audit.json` and print a summary, and `cwa doctor` checks your setup. Scoring, the fix plan, the PDF report, the card, the social images and compare mode (`--compare`, `recheck`, `compare`) work. All subcommands work, and `skills/cwa` connects `/cwa` to them. The full plan is in [SCOPE.md](SCOPE.md).
+Version 0.1.0. The crawler and all nine modules work, including speed (PageSpeed Insights or local Lighthouse) and accessibility (axe-core). Scoring, the fix plan, the PDF report, the card, the social images, compare mode (`--compare`, `recheck`, `compare`), all subcommands and the `/cwa` skill work. [docs/validation.md](docs/validation.md) says what was tested on a clean clone and what was not. The full plan is in [SCOPE.md](SCOPE.md).
 
 Roadmap:
 
@@ -24,9 +28,9 @@ Roadmap:
 10. Demo report and screenshots (done)
 11. Translations folder (Turkish first) (done)
 12. Local validation (done, see [docs/validation.md](docs/validation.md))
-13. Open-source cleanup and release
+13. Open-source cleanup and release (done)
 
-## Planned usage
+## Usage
 
 ```
 /cwa domain.com
